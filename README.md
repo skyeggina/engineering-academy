@@ -7,6 +7,7 @@ Reusable engineering interview preparation notes, architecture diagrams, trouble
 | Section | Topic | Coverage |
 | --- | --- | --- |
 | Foundations | [Data Center, hardware and networking](docs/foundations/data-center-hardware-and-networking.md) | Rack layout, server connections, management access, leaf-spine networking, inventory, and fault isolation |
+| Linux: Topic 1 | [Linux architecture](docs/linux/01-linux-architecture.md) | Kernel, shell, programs, system calls, drivers, systemd, and a [Multipass lab](docs/linux/labs/linux-architecture-multipass.md) |
 
 ## How to Study
 
