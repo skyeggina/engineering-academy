@@ -2,6 +2,10 @@
 
 These instructions apply to the entire repository, including work by human contributors, Claude Code, Cursor, Codex, ChatGPT and other automation.
 
+## Rule 001 — Pull request descriptions (ITIL-inspired change enablement)
+
+Write short, plain-English PR titles and descriptions. Explain the change, reason, impact/risk, implementation, validation, and rollback. Link the related issue or change record if one exists; never invent one. Use the repository PR template. For low-risk documentation changes, one sentence per section is enough. State actual test results (passed, failed, pending or not applicable), link failed CI runs where relevant, and identify blockers. Do not merge with unresolved failures or bypass required checks. Keep approvals proportional to risk and leave merge authorization to the maintainer. ITIL does not prescribe this exact template; it is our lightweight change enablement convention.
+
 ## Mandatory read-first workflow
 
 1. Identify the repository root and current branch; inspect git status and never overwrite unrelated changes.
