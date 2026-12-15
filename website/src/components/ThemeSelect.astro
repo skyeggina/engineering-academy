@@ -1,0 +1,13 @@
+<label class="academy-theme"><span class="sr-only">Reading theme</span><select aria-label="Reading theme" data-academy-theme-select><option value="light">Light</option><option value="grey">Grey</option><option value="dark">Dark</option><option value="system">System</option></select></label>
+<script>
+document.querySelectorAll<HTMLSelectElement>('[data-academy-theme-select]').forEach(select=>{
+ select.value=document.documentElement.dataset.academyTheme||'grey';
+ select.addEventListener('change',()=>{
+ const choice=select.value;
+ try{localStorage.setItem('academy-theme',choice)}catch{}
+ document.documentElement.dataset.academyTheme=choice;
+ document.documentElement.dataset.theme=choice==='dark'||(choice==='system'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+ document.querySelectorAll<HTMLSelectElement>('[data-academy-theme-select]').forEach(s=>s.value=choice);
+ });
+});
+</script>

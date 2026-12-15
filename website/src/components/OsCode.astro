@@ -1,0 +1,30 @@
+---
+import { Code } from '@astrojs/starlight/components';
+interface Props { macos:string; windows:string; linux:string; }
+const {macos,windows,linux}=Astro.props;
+---
+<academy-os-code>
+ <div class="os-tabs" role="tablist" aria-label="Operating system">
+ {['macOS','Windows','Linux'].map((name,i)=><button type="button" role="tab" data-os={i} aria-selected={i===0} tabindex={i===0?0:-1}>{name}</button>)}
+ </div>
+ {[macos,windows,linux].map((code,i)=><div role="tabpanel" data-panel={i} hidden={i!==0}><Code code={code} lang={i===1?'powershell':'bash'} title={i===1?'PowerShell':'Terminal'}/></div>)}
+</academy-os-code>
+<script>
+class AcademyOsCode extends HTMLElement{
+ connectedCallback(){
+ const tabs=Array.from(this.querySelectorAll<HTMLButtonElement>('[data-os]'));
+ const panels=Array.from(this.querySelectorAll<HTMLElement>('[data-panel]'));
+ const key='academy-os';
+ const set=(index:number,save=false)=>{
+ tabs.forEach((t,i)=>{t.setAttribute('aria-selected',String(i===index));t.tabIndex=i===index?0:-1;});
+ panels.forEach((p,i)=>p.hidden=i!==index);
+ if(save){try{localStorage.setItem(key,String(index))}catch{};window.dispatchEvent(new CustomEvent('academy-os-change',{detail:index}));}
+ };
+ let initial=0;try{const saved=localStorage.getItem(key);initial=saved===null?(/Win/i.test(navigator.platform)?1:/Linux/i.test(navigator.platform)?2:0):Number(saved)}catch{}
+ set(initial>=0&&initial<3?initial:0);
+ tabs.forEach((t,i)=>{t.onclick=()=>set(i,true);t.onkeydown=e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();const next=e.key==='Home'?0:e.key==='End'?2:(i+(e.key==='ArrowRight'?1:2))%3;set(next,true);tabs[next].focus();}}});
+ window.addEventListener('academy-os-change',e=>set((e as CustomEvent).detail));
+ }
+}
+if(!customElements.get('academy-os-code'))customElements.define('academy-os-code',AcademyOsCode);
+</script>
