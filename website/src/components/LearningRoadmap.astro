@@ -6,7 +6,7 @@ const paths=[{"name":"DevOps / Cloud","ids":[1,2,3,4,5,6,7,8,9,10,11,20]},{"name
 <section id="roadmap" aria-labelledby="roadmap-title">
 <h2 id="roadmap-title">Choose your learning path</h2>
 <p>Start with foundations or enter at your current skill gap. These are suggested paths, not strict prerequisites.</p>
-<figure><img src={base+'content-assets/roadmap/engineering-roadmap.svg'} alt="Engineering Academy roadmap with five stages and all twenty courses" width="1000" height="920" loading="lazy"/><figcaption><a href={base+'content-assets/roadmap/engineering-roadmap.svg'} target="_blank" rel="noopener">Open full-size roadmap (SVG) ↗</a></figcaption></figure>
+<figure><img src={base+'content-assets/roadmap/engineering-roadmap.svg'} alt="Engineering Academy roadmap with connected learning routes and technology logos for twenty courses" width="880" height="1000" loading="lazy"/><figcaption><a href={base+'content-assets/roadmap/engineering-roadmap.svg'} target="_blank" rel="noopener">Open full-size roadmap (SVG) ↗</a></figcaption></figure>
 <div class="paths">
 {paths.map(p=><section><h3>{p.name}</h3><ol>{p.ids.map(id=>{const c=courses.find(c=>c.slug.startsWith('courses/'+String(id).padStart(2,'0')+'-'));if(!c)throw new Error('Missing roadmap course '+id);return <li><a href={base+c.slug+'/'}>{c.title}</a></li>})}</ol></section>)}
 </div>
