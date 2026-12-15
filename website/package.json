@@ -1,0 +1,25 @@
+{
+  "name": "engineering-academy-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync": "node scripts/sync-content.mjs",
+    "dev": "npm run sync && astro dev",
+    "build": "npm run sync && astro build",
+    "preview": "astro preview",
+    "test": "playwright test"
+  },
+  "dependencies": {
+    "astro": "^5.0.0",
+    "@astrojs/starlight": "^0.35.0",
+    "@astrojs/mdx": "^4.0.0",
+    "@fontsource/inter": "^5.2.0",
+    "@fontsource/jetbrains-mono": "^5.2.0",
+    "mermaid": "^11.0.0",
+    "@expressive-code/plugin-line-numbers": "^0.41.0",
+    "simple-icons": "^14.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.51.0"
+  }
+}

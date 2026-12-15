@@ -1,0 +1,11 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import OsCode from '../components/OsCode.astro';
+const base=import.meta.env.BASE_URL.replace(/\/$/,'')+'/';
+---
+<StarlightPage frontmatter={{title:'Local Kubernetes lab — UI preview',description:'Responsive diagram and operating system tabs'}}>
+<p>This example demonstrates the academy UI. Install Docker and start its daemon before creating a cluster.</p>
+<img src={base+'content-assets/local-lab.svg'} alt="GitHub source, Docker containers and Kubernetes deployment"/>
+<OsCode macos={'# With Homebrew installed\nbrew install kubectl kind\nkind create cluster --name academy\nkubectl --context kind-academy get nodes'} windows={'# PowerShell: with WinGet and Docker installed\nwinget install Kubernetes.kubectl\nwinget install Kubernetes.kind\nkind create cluster --name academy\nkubectl --context kind-academy get nodes'} linux={'# After installing Docker, kubectl and kind\ndocker version\nkind create cluster --name academy\nkubectl --context kind-academy get nodes'}/>
+<p>Clean up with <code>kind delete cluster --name academy</code>. Commands are illustrative and have not been run in this project.</p>
+</StarlightPage>
