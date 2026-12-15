@@ -1,0 +1,16 @@
+---
+import courses from '../generated/courses.json';
+const base=import.meta.env.BASE_URL.replace(/\/$/,'')+'/';
+const paths=[{"name":"DevOps / Cloud","ids":[1,2,3,4,5,6,7,8,9,10,11,20]},{"name":"SRE / Security","ids":[1,2,3,4,8,12,13,14,20]},{"name":"Data / AI","ids":[1,2,3,15,16,17,18,19,20]}];
+---
+<section id="roadmap" aria-labelledby="roadmap-title">
+<h2 id="roadmap-title">Choose your learning path</h2>
+<p>Start with foundations or enter at your current skill gap. These are suggested paths, not strict prerequisites.</p>
+<figure><img src={base+'content-assets/roadmap/engineering-roadmap.svg'} alt="Engineering Academy roadmap with five stages and all twenty courses" width="1000" height="920" loading="lazy"/><figcaption><a href={base+'content-assets/roadmap/engineering-roadmap.svg'} target="_blank" rel="noopener">Open full-size roadmap (SVG) ↗</a></figcaption></figure>
+<div class="paths">
+{paths.map(p=><section><h3>{p.name}</h3><ol>{p.ids.map(id=>{const c=courses.find(c=>c.slug.startsWith('courses/'+String(id).padStart(2,'0')+'-'));if(!c)throw new Error('Missing roadmap course '+id);return <li><a href={base+c.slug+'/'}>{c.title}</a></li>})}</ol></section>)}
+</div>
+</section>
+<style>
+#roadmap{margin:1rem auto 3rem;max-width:1000px}figure{margin:1.25rem 0}img{display:block;width:100%;height:auto;border-radius:.8rem}figcaption{font-size:.85rem;margin:.7rem 0}.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1rem}.paths section{border:1px solid var(--sl-color-gray-5,#64748b);border-radius:.7rem;padding:1rem}.paths h3{margin-top:0}.paths ol{padding-left:1.5rem;line-height:1.9}.paths a,figcaption a{color:var(--sl-color-accent,#60a5fa);text-decoration:underline;text-underline-offset:.2em}
+</style>

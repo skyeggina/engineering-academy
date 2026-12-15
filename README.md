@@ -17,6 +17,18 @@ A practical open engineering knowledge base covering DevOps, cloud, SRE, data an
 - [Cheat sheets](cheat-sheets/README.md)
 - [Course authoring templates](templates/README.md)
 
+## Choose your learning path
+
+![Engineering Academy animated roadmap showing five learning stages and all 20 courses](assets/roadmap/engineering-roadmap.svg)
+
+The stages are suggested learning milestones, not mandatory prerequisites. New engineers should begin with [environment setup](getting-started/README.md) and [Foundations](courses/01-foundations/README.md). Experienced engineers can start with their skill gaps. The highlighted stages animate briefly; all course labels remain visible without animation.
+
+- **DevOps / Cloud:** [Foundations](courses/01-foundations/README.md) → [Programming](courses/02-programming/README.md) → [Version Control](courses/03-version-control/README.md) → [Containers](courses/04-containers/README.md) → [Cloud Engineering](courses/05-cloud-engineering/README.md) → [Infrastructure as Code](courses/06-infrastructure-as-code/README.md) → [Configuration Mgmt](courses/07-configuration-management/README.md) → [Kubernetes](courses/08-kubernetes/README.md) → [CI/CD](courses/09-cicd/README.md) → [GitOps](courses/10-gitops/README.md) → [Platform Engineering](courses/11-platform-engineering/README.md) → [System Design](courses/20-system-design/README.md)
+- **SRE / Security:** [Foundations](courses/01-foundations/README.md) → [Programming](courses/02-programming/README.md) → [Version Control](courses/03-version-control/README.md) → [Containers](courses/04-containers/README.md) → [Kubernetes](courses/08-kubernetes/README.md) → [Observability](courses/12-observability/README.md) → [SRE](courses/13-sre/README.md) → [DevSecOps](courses/14-devsecops/README.md) → [System Design](courses/20-system-design/README.md)
+- **Data / AI:** [Foundations](courses/01-foundations/README.md) → [Programming](courses/02-programming/README.md) → [Version Control](courses/03-version-control/README.md) → [Data Engineering](courses/15-data-engineering/README.md) → [AI Engineering](courses/16-ai-engineering/README.md) → [Agentic AI](courses/17-agentic-ai/README.md) → [AI Infrastructure](courses/18-ai-infrastructure/README.md) → [MLOps / LLMOps](courses/19-mlops-llmops/README.md) → [System Design](courses/20-system-design/README.md)
+
+Course outlines are planned; check each course for available lessons and prerequisites.
+
 ## Course catalog
 
 | Learning path | Topics | Final mini-project |

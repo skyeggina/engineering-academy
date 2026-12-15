@@ -3,11 +3,13 @@ import courses from '../generated/courses.json';
 import '../styles/academy.css';
 import ThemeProvider from '../components/ThemeProvider.astro';
 import ThemeSelect from '../components/ThemeSelect.astro';
+import LearningRoadmap from '../components/LearningRoadmap.astro';
 const base=import.meta.env.BASE_URL.replace(/\/$/,'')+'/';
 ---
 <html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Engineering Academy</title><ThemeProvider/></head>
 <body><header><a class="brand" href={base}>⌘ Engineering Academy</a><nav><a href={base+'courses/'}>Courses</a><a href={base+'projects/'}>Projects</a><a href={base+'system-design/'}>Architecture</a><a href="https://github.com/skyeggina/engineering-academy">GitHub</a></nav><ThemeSelect/></header>
-<main><section class="hero"><p class="eyebrow">OPEN-SOURCE ENGINEERING EDUCATION</p><h1>Learn. Design.<br/><span>Build. Share.</span></h1><p>From Linux fundamentals to Agentic AI. Visual explanations, practical labs and real-world projects.</p><div class="actions"><a class="primary" href={base+'getting-started/'}>Start learning →</a><a href="#courses">Explore courses</a></div><div class="stats"><div><strong>{courses.length}</strong><small>Learning paths</small></div><div><strong>{courses.length}</strong><small>Planned projects</small></div><div><strong>Free</strong><small>Open learning</small></div></div></section>
+<main><section class="hero"><p class="eyebrow">OPEN-SOURCE ENGINEERING EDUCATION</p><h1>Learn. Design.<br/><span>Build. Share.</span></h1><p>From Linux fundamentals to Agentic AI. Visual explanations, practical labs and real-world projects.</p><div class="actions"><a class="primary" href={base+'getting-started/'}>Start learning →</a><a href="#roadmap">Choose your path</a></div><div class="stats"><div><strong>{courses.length}</strong><small>Learning paths</small></div><div><strong>{courses.length}</strong><small>Planned projects</small></div><div><strong>Free</strong><small>Open learning</small></div></div></section>
+<LearningRoadmap/>
 <section id="courses"><h2>Explore learning paths</h2><p>Course outlines are published as the academy grows.</p><div class="cards">{courses.map((c,i)=><a class="tile" href={base+c.slug+'/'}><span class="number">{String(i+1).padStart(2,'0')}</span><h3>{c.title}</h3><span>Modules · Labs · Project</span><b>Explore course →</b></a>)}</div></section></main>
 <footer>Engineering Academy · Sashi Yeggina · <a href="https://github.com/skyeggina/engineering-academy">Open source on GitHub</a></footer>
 <style>
