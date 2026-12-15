@@ -1,0 +1,6 @@
+---
+description: Engineering Academy mandatory repository and folder conventions
+alwaysApply: true
+---
+
+Read @AGENTS.md and @README.md before planning or editing. Apply the mandatory read-first workflow: read README.md in every ancestor folder down to each target folder and any nested AGENTS.md; inspect neighbors and relevant templates. When switching folders, repeat. If a maintained source folder lacks README.md, create its local guide before adding content. Generated directories are exempt. Preserve the course structure, licensing, security, website design and verification rules in AGENTS.md. Report instructions read and actual checks. If file access fails, state the blocker; do not claim compliance.

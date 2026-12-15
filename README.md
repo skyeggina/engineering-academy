@@ -4,6 +4,10 @@ Learn. Design. Build. Share.
 
 A practical open engineering knowledge base covering DevOps, cloud, SRE, data and AI engineering. Courses progress from fundamentals to hands-on implementation, production design and interview practice.
 
+## Contributor and AI agent entry point
+
+**Before editing any file**, read [AGENTS.md](AGENTS.md), then the README in every ancestor folder down to the target directory and any applicable nested AGENTS.md. Follow the closest folder's pattern and relevant templates. See [CONTRIBUTING.md](CONTRIBUTING.md). Claude Code, Cursor and Copilot have repository-specific entry points; other agents should be explicitly directed to AGENTS.md.
+
 ## Start here
 
 - [Local environment setup](getting-started/README.md)
