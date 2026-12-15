@@ -10,6 +10,12 @@ Reusable engineering interview preparation notes, architecture diagrams, trouble
 | Linux: Topic 1 | [Linux architecture](docs/linux/01-linux-architecture.md) | Kernel, shell, programs, system calls, drivers, systemd, and a [Multipass lab](docs/linux/labs/linux-architecture-multipass.md) |
 | Linux: Topic 2 | [Linux boot lifecycle](docs/linux/02-linux-boot-lifecycle.md) | Firmware, bootloader, kernel, initramfs, root filesystem, services, and a [read-only boot inspection lab](docs/linux/labs/linux-boot-lifecycle-multipass.md) |
 
+## AI Engineering
+
+| Section | Topic | Coverage |
+| --- | --- | --- |
+| AI Engineering | [Senior AI Engineer crash course](docs/ai-engineering/README.md) | LLMs, Python, RAG, Vertex AI, ADK, LangChain, LangGraph, security, evaluation and production system design |
+
 ## How to Study
 
 1. Read the topic's mental model and follow the diagrams.
