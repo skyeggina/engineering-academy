@@ -10,7 +10,7 @@
     "test": "playwright test"
   },
   "dependencies": {
-    "astro": "^5.0.0",
+    "astro": "^7.5.2",
     "@astrojs/starlight": "^0.35.0",
     "@astrojs/mdx": "^4.0.0",
     "@fontsource/inter": "^5.2.0",
