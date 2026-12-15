@@ -1,8 +1,46 @@
-# Engineering Interview Playbook
+# Engineering Academy
 
-Reusable engineering interview preparation notes, architecture diagrams, troubleshooting scenarios, and visual revision sheets.
+Learn. Design. Build. Share.
 
-## Topic Index
+A practical open engineering knowledge base covering DevOps, cloud, SRE, data and AI engineering. Courses progress from fundamentals to hands-on implementation, production design and interview practice.
+
+## Start here
+
+- [Local environment setup](getting-started/README.md)
+- [Senior AI Engineer crash course](docs/ai-engineering/README.md) — focused 12-hour interview track.
+- [Projects](projects/README.md)
+- [System design](system-design/README.md)
+- [Cheat sheets](cheat-sheets/README.md)
+- [Course authoring templates](templates/README.md)
+
+## Course catalog
+
+| Learning path | Topics | Final mini-project |
+| --- | --- | --- |
+| [Foundations](courses/01-foundations/README.md) | Hardware, Linux, networking, DNS, HTTP, TLS | Inspect and troubleshoot an Ubuntu server and its network |
+| [Programming](courses/02-programming/README.md) | Python, Bash, PowerShell, JavaScript, REST APIs, SQL | Build an asynchronous API service with a database |
+| [Version Control](courses/03-version-control/README.md) | Git, GitHub, branches, pull requests | Deliver a reviewed feature through GitHub |
+| [Containers](courses/04-containers/README.md) | Docker, Compose, registries | Containerize a three-tier application |
+| [Cloud Engineering](courses/05-cloud-engineering/README.md) | AWS, Azure, GCP, IAM, networking | Design and deploy a small cloud application |
+| [Infrastructure as Code](courses/06-infrastructure-as-code/README.md) | Terraform, OpenTofu, CloudFormation, Bicep | Provision a repeatable environment |
+| [Configuration Management](courses/07-configuration-management/README.md) | Ansible, cloud-init | Configure multiple Ubuntu servers |
+| [Kubernetes](courses/08-kubernetes/README.md) | Kind, K3s, AKS, EKS, GKE, Helm | Deploy and troubleshoot a resilient application |
+| [CI/CD](courses/09-cicd/README.md) | Jenkins, GitHub Actions, Azure DevOps, GitLab CI | Build a tested container delivery pipeline |
+| [GitOps](courses/10-gitops/README.md) | Argo CD, Flux, progressive delivery | Deploy and roll back an application declaratively |
+| [Platform Engineering](courses/11-platform-engineering/README.md) | Backstage, Crossplane, internal developer platforms | Build a self-service developer workflow |
+| [Observability](courses/12-observability/README.md) | Prometheus, Grafana, OpenTelemetry, ELK, Datadog | Instrument an application and diagnose an incident |
+| [SRE](courses/13-sre/README.md) | SLI, SLO, SLA, incident management, disaster recovery | Define reliability targets and run a recovery exercise |
+| [DevSecOps](courses/14-devsecops/README.md) | IAM, Vault, Trivy, SonarQube, OPA, Kyverno | Build a secure delivery pipeline |
+| [Data Engineering](courses/15-data-engineering/README.md) | PostgreSQL, Redis, Kafka, ETL, Airflow | Build a validated incremental data pipeline |
+| [AI Engineering](courses/16-ai-engineering/README.md) | ML, deep learning, LLMs, GenAI, RAG | Build a document assistant with citations |
+| [Agentic AI](courses/17-agentic-ai/README.md) | Google ADK, LangChain, LangGraph, MCP, Agent Skills | Build an insurance submission assistant with human review |
+| [AI Infrastructure](courses/18-ai-infrastructure/README.md) | GPUs, Ollama, vLLM, model serving, Vertex AI, Bedrock, Foundry | Serve and benchmark an AI application |
+| [MLOps & LLMOps](courses/19-mlops-llmops/README.md) | MLflow, Kubeflow, Langfuse, LangSmith, Phoenix, evaluation | Build an AI evaluation and tracing pipeline |
+| [System Design](courses/20-system-design/README.md) | Distributed systems, cloud and AI architectures | Design a scalable and secure enterprise system |
+
+Course outlines are planned curricula, not completed training. Existing lessons are linked from the relevant courses.
+
+## Existing lessons
 
 | Section | Topic | Coverage |
 | --- | --- | --- |
