@@ -5,26 +5,136 @@ import Default from '@astrojs/starlight/components/Footer.astro';
 <p class="academy-license">Engineering Academy · <a href="https://github.com/skyeggina/engineering-academy">Source on GitHub</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 content</a> · Apache-2.0 code</p>
 <script>
 import mermaid from 'mermaid';
-const blocks=document.querySelectorAll('code.language-mermaid, pre[data-language="mermaid"], .expressive-code pre[data-language="mermaid"]');
-if(blocks.length){
- mermaid.initialize({startOnLoad:false,securityLevel:'strict',theme:'neutral'});
- for(const [i,block] of Array.from(blocks).entries()){
- const source=block.querySelector('code')||block;
- const lines=source.querySelectorAll('.ec-line .code');
- const code=lines.length?Array.from(lines).map(l=>l.textContent).join('\n'):source.textContent||'';
- const figure=document.createElement('figure');figure.className='academy-mermaid';
- try{const {svg}=await mermaid.render('academy-mermaid-'+i,code);figure.innerHTML=svg;const host=block.closest('.expressive-code')||block.closest('pre')||block;host.after(figure);}catch{ /* Keep original source visible if rendering fails. */ }
- }
+
+const dialog = document.createElement('dialog');
+dialog.className = 'academy-diagram-dialog';
+dialog.setAttribute('aria-label', 'Expanded diagram');
+const toolbar = document.createElement('div');
+toolbar.className = 'academy-diagram-toolbar';
+const close = document.createElement('button');
+close.type = 'button';
+close.textContent = 'Close';
+close.onclick = () => dialog.close();
+const zoom = document.createElement('input');
+zoom.type = 'range';
+zoom.min = '100';
+zoom.max = '300';
+zoom.step = '25';
+zoom.value = '100';
+zoom.setAttribute('aria-label', 'Diagram zoom');
+const zoomValue = document.createElement('output');
+zoomValue.textContent = '100%';
+const viewport = document.createElement('div');
+viewport.className = 'academy-diagram-viewport';
+toolbar.append(close, zoom, zoomValue);
+dialog.append(toolbar, viewport);
+document.body.append(dialog);
+
+let activeStage: HTMLElement | undefined;
+let restore: (() => void) | undefined;
+let opener: HTMLButtonElement | undefined;
+zoom.addEventListener('input', () => {
+  if (activeStage) activeStage.style.width = zoom.value + '%';
+  zoomValue.textContent = zoom.value + '%';
+});
+dialog.addEventListener('close', () => {
+  if (activeStage) activeStage.style.removeProperty('width');
+  restore?.();
+  viewport.replaceChildren();
+  opener?.focus();
+  activeStage = undefined;
+  restore = undefined;
+  opener = undefined;
+});
+
+function expand(stage: HTMLElement, button: HTMLButtonElement, onClose?: () => void) {
+  activeStage = stage;
+  restore = onClose;
+  opener = button;
+  stage.style.width = '100%';
+  zoom.value = '100';
+  zoomValue.textContent = '100%';
+  viewport.replaceChildren(stage);
+  viewport.scrollTo(0, 0);
+  dialog.showModal();
+  close.focus();
 }
-const dialog=document.createElement('dialog');dialog.className='academy-diagram-dialog';
-const close=document.createElement('button');close.textContent='Close';close.onclick=()=>dialog.close();
-const zoom=document.createElement('input');zoom.type='range';zoom.min='100';zoom.max='300';zoom.value='100';zoom.setAttribute('aria-label','Diagram zoom');
-const viewport=document.createElement('div');viewport.className='academy-diagram-viewport';
-dialog.append(close,zoom,viewport);document.body.append(dialog);
-zoom.addEventListener('input',()=>{const img=viewport.querySelector('img');if(img)img.style.width=zoom.value+'%';});
-document.querySelectorAll<HTMLImageElement>('.sl-markdown-content img').forEach(img=>{
- const button=document.createElement('button');button.className='academy-expand';button.textContent='Expand diagram';
- button.addEventListener('click',()=>{const copy=img.cloneNode(true) as HTMLImageElement;copy.style.width='100%';copy.style.maxWidth='none';viewport.replaceChildren(copy);zoom.value='100';dialog.showModal();});
- img.after(button);
+function expandButton() {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'academy-expand';
+  button.textContent = 'Expand diagram';
+  return button;
+}
+
+// The source remains a normal code block until Mermaid successfully renders.
+// Deduplicate wrappers so a diagram never renders twice.
+const blocks = new Map<Element, Element>();
+for (const block of document.querySelectorAll('.sl-markdown-content code.language-mermaid, .sl-markdown-content pre[data-language="mermaid"]')) {
+  const host = block.closest('.expressive-code') || block.closest('pre') || block;
+  if (!blocks.has(host)) blocks.set(host, block);
+}
+if (blocks.size) {
+  mermaid.initialize({
+    startOnLoad: false,
+    securityLevel: 'strict',
+    suppressErrorRendering: true,
+    theme: 'dark',
+    fontFamily: 'Inter, system-ui, sans-serif',
+    flowchart: { useMaxWidth: true },
+  });
+  let i = 0;
+  for (const [host, block] of blocks) {
+    const source = block.querySelector('code') || block;
+    const lines = source.querySelectorAll('.ec-line .code');
+    const code = lines.length ? Array.from(lines).map(line => line.textContent).join('\n') : source.textContent || '';
+    try {
+      const { svg } = await mermaid.render('academy-mermaid-' + i++, code);
+      const stage = document.createElement('div');
+      stage.className = 'academy-diagram-stage';
+      stage.innerHTML = svg;
+      const graphic = stage.querySelector('svg');
+      if (!graphic?.getAttribute('viewBox')) continue;
+      graphic.style.removeProperty('max-width');
+      graphic.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+      graphic.setAttribute('role', 'img');
+      if (!graphic.hasAttribute('aria-labelledby') && !graphic.hasAttribute('aria-label')) {
+        const heading = Array.from(document.querySelectorAll('.sl-markdown-content h2, .sl-markdown-content h3, .sl-markdown-content h4'))
+          .filter(h => h.compareDocumentPosition(host) & Node.DOCUMENT_POSITION_FOLLOWING).at(-1);
+        graphic.setAttribute('aria-label', heading?.textContent?.trim() || 'Mermaid diagram');
+      }
+
+      const figure = document.createElement('figure');
+      figure.className = 'academy-mermaid';
+      const inline = document.createElement('div');
+      inline.className = 'academy-diagram-inline';
+      inline.append(stage);
+      const button = expandButton();
+      button.addEventListener('click', () => expand(stage, button, () => inline.append(stage)));
+      const details = document.createElement('details');
+      details.className = 'academy-mermaid-source';
+      const summary = document.createElement('summary');
+      summary.textContent = 'View Mermaid source';
+      details.append(summary);
+      figure.append(inline, button, details);
+      host.before(figure);
+      details.append(host);
+    } catch {
+      // A failed or unsupported diagram leaves its original code visible.
+    }
+  }
+}
+
+// Preserve the existing image viewer; do not insert buttons inside image links.
+document.querySelectorAll<HTMLImageElement>('.sl-markdown-content img').forEach(img => {
+  const button = expandButton();
+  button.addEventListener('click', () => {
+    const stage = document.createElement('div');
+    stage.className = 'academy-image-stage';
+    const copy = img.cloneNode(true) as HTMLImageElement;
+    stage.append(copy);
+    expand(stage, button);
+  });
+  (img.closest('a') || img).after(button);
 });
 </script>
