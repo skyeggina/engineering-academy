@@ -1,0 +1,1363 @@
+{
+  "modules": {
+    "linux": {
+      "title": "Linux command line",
+      "course": "01-foundations",
+      "requires": [],
+      "hours": 4
+    },
+    "net": {
+      "title": "Networking & DNS",
+      "course": "01-foundations",
+      "requires": [],
+      "hours": 5
+    },
+    "web": {
+      "title": "HTTP, TLS & JSON",
+      "course": "01-foundations",
+      "requires": [
+        [
+          "net",
+          1
+        ]
+      ],
+      "hours": 4
+    },
+    "git": {
+      "title": "Git & pull requests",
+      "course": "03-version-control",
+      "requires": [],
+      "hours": 4
+    },
+    "python": {
+      "title": "Python programming",
+      "course": "02-programming",
+      "requires": [],
+      "hours": 10
+    },
+    "shell": {
+      "title": "Shell scripting",
+      "course": "02-programming",
+      "requires": [
+        [
+          "linux",
+          1
+        ]
+      ],
+      "hours": 5
+    },
+    "js": {
+      "title": "JavaScript & TypeScript",
+      "course": "02-programming",
+      "requires": [],
+      "hours": 12
+    },
+    "sql": {
+      "title": "SQL & relational data",
+      "course": "02-programming",
+      "requires": [],
+      "hours": 8
+    },
+    "api": {
+      "title": "REST API design",
+      "course": "02-programming",
+      "requires": [
+        [
+          "web",
+          1
+        ]
+      ],
+      "hours": 6
+    },
+    "html": {
+      "title": "HTML, CSS & accessibility",
+      "course": null,
+      "requires": [
+        [
+          "web",
+          1
+        ]
+      ],
+      "hours": 9
+    },
+    "react": {
+      "title": "Frontend framework (React)",
+      "course": null,
+      "requires": [
+        [
+          "html",
+          2
+        ],
+        [
+          "js",
+          2
+        ]
+      ],
+      "hours": 12
+    },
+    "ui-test": {
+      "title": "Browser & frontend testing",
+      "course": null,
+      "requires": [
+        [
+          "react",
+          2
+        ]
+      ],
+      "hours": 5
+    },
+    "backend": {
+      "title": "Backend APIs & async services",
+      "course": null,
+      "requires": [
+        [
+          "api",
+          2
+        ]
+      ],
+      "hours": 12
+    },
+    "auth": {
+      "title": "Authentication & authorization",
+      "course": null,
+      "requires": [
+        [
+          "web",
+          2
+        ]
+      ],
+      "hours": 6
+    },
+    "testing": {
+      "title": "Unit & integration testing",
+      "course": null,
+      "requires": [],
+      "hours": 6
+    },
+    "db": {
+      "title": "Database design & transactions",
+      "course": "15-data-engineering",
+      "requires": [
+        [
+          "sql",
+          2
+        ]
+      ],
+      "hours": 9
+    },
+    "cache": {
+      "title": "Caching & messaging",
+      "course": "15-data-engineering",
+      "requires": [
+        [
+          "api",
+          1
+        ]
+      ],
+      "hours": 6
+    },
+    "docker": {
+      "title": "Docker & registries",
+      "course": "04-containers",
+      "requires": [
+        [
+          "linux",
+          1
+        ]
+      ],
+      "hours": 7
+    },
+    "cloud": {
+      "title": "Cloud fundamentals",
+      "course": "05-cloud-engineering",
+      "requires": [
+        [
+          "net",
+          1
+        ]
+      ],
+      "hours": 5
+    },
+    "deploy": {
+      "title": "Application hosting & deployment",
+      "course": "05-cloud-engineering",
+      "requires": [
+        [
+          "cloud",
+          1
+        ]
+      ],
+      "hours": 6
+    },
+    "aws-iam": {
+      "title": "AWS IAM & multi-account design",
+      "course": "05-cloud-engineering",
+      "requires": [
+        [
+          "cloud",
+          2
+        ]
+      ],
+      "hours": 8
+    },
+    "aws-vpc": {
+      "title": "AWS VPC & networking",
+      "course": "05-cloud-engineering",
+      "requires": [
+        [
+          "cloud",
+          2
+        ],
+        [
+          "net",
+          2
+        ]
+      ],
+      "hours": 10
+    },
+    "aws-compute": {
+      "title": "AWS compute, load balancing & scaling",
+      "course": "05-cloud-engineering",
+      "requires": [
+        [
+          "aws-vpc",
+          2
+        ],
+        [
+          "aws-iam",
+          2
+        ]
+      ],
+      "hours": 10
+    },
+    "aws-storage": {
+      "title": "AWS storage & databases",
+      "course": "05-cloud-engineering",
+      "requires": [
+        [
+          "aws-iam",
+          2
+        ]
+      ],
+      "hours": 9
+    },
+    "aws-serverless": {
+      "title": "AWS serverless & event-driven design",
+      "course": "05-cloud-engineering",
+      "requires": [
+        [
+          "aws-iam",
+          2
+        ],
+        [
+          "web",
+          1
+        ]
+      ],
+      "hours": 9
+    },
+    "aws-architecture": {
+      "title": "AWS resilient, secure & cost-aware architecture",
+      "course": "20-system-design",
+      "requires": [
+        [
+          "aws-compute",
+          2
+        ],
+        [
+          "aws-storage",
+          2
+        ],
+        [
+          "aws-serverless",
+          2
+        ]
+      ],
+      "hours": 12
+    },
+    "iac": {
+      "title": "Infrastructure as code (Terraform)",
+      "course": "06-infrastructure-as-code",
+      "requires": [
+        [
+          "cloud",
+          2
+        ],
+        [
+          "git",
+          1
+        ]
+      ],
+      "hours": 8
+    },
+    "config": {
+      "title": "Ansible & configuration management",
+      "course": "07-configuration-management",
+      "requires": [
+        [
+          "shell",
+          2
+        ]
+      ],
+      "hours": 7
+    },
+    "k8s": {
+      "title": "Kubernetes workloads & networking",
+      "course": "08-kubernetes",
+      "requires": [
+        [
+          "docker",
+          2
+        ],
+        [
+          "net",
+          2
+        ]
+      ],
+      "hours": 12
+    },
+    "ci": {
+      "title": "CI/CD pipelines",
+      "course": "09-cicd",
+      "requires": [
+        [
+          "git",
+          2
+        ]
+      ],
+      "hours": 7
+    },
+    "gitops": {
+      "title": "GitOps & Argo CD",
+      "course": "10-gitops",
+      "requires": [
+        [
+          "k8s",
+          2
+        ],
+        [
+          "ci",
+          2
+        ]
+      ],
+      "hours": 8
+    },
+    "platform": {
+      "title": "Internal developer platforms",
+      "course": "11-platform-engineering",
+      "requires": [
+        [
+          "gitops",
+          2
+        ],
+        [
+          "iac",
+          2
+        ]
+      ],
+      "hours": 9
+    },
+    "obs": {
+      "title": "Metrics, logs & traces",
+      "course": "12-observability",
+      "requires": [],
+      "hours": 7
+    },
+    "sre": {
+      "title": "SLOs, incidents & recovery",
+      "course": "13-sre",
+      "requires": [
+        [
+          "obs",
+          2
+        ]
+      ],
+      "hours": 9
+    },
+    "security": {
+      "title": "Identity, secrets & scanning",
+      "course": "14-devsecops",
+      "requires": [],
+      "hours": 6
+    },
+    "design": {
+      "title": "Distributed system design",
+      "course": "20-system-design",
+      "requires": [
+        [
+          "api",
+          1
+        ]
+      ],
+      "hours": 10
+    },
+    "etl": {
+      "title": "ETL, ELT & data quality",
+      "course": "15-data-engineering",
+      "requires": [
+        [
+          "python",
+          2
+        ],
+        [
+          "sql",
+          2
+        ]
+      ],
+      "hours": 10
+    },
+    "stream": {
+      "title": "Kafka & stream processing",
+      "course": "15-data-engineering",
+      "requires": [
+        [
+          "etl",
+          2
+        ]
+      ],
+      "hours": 10
+    },
+    "orchestration": {
+      "title": "Data pipeline orchestration",
+      "course": "15-data-engineering",
+      "requires": [
+        [
+          "etl",
+          2
+        ]
+      ],
+      "hours": 7
+    },
+    "llm": {
+      "title": "LLM fundamentals & APIs",
+      "course": "16-ai-engineering",
+      "requires": [
+        [
+          "python",
+          2
+        ],
+        [
+          "api",
+          1
+        ]
+      ],
+      "hours": 8
+    },
+    "rag": {
+      "title": "Embeddings, retrieval & RAG",
+      "course": "16-ai-engineering",
+      "requires": [
+        [
+          "llm",
+          2
+        ]
+      ],
+      "hours": 12
+    },
+    "agents": {
+      "title": "Tool calling & agent orchestration",
+      "course": "17-agentic-ai",
+      "requires": [
+        [
+          "llm",
+          2
+        ]
+      ],
+      "hours": 10
+    },
+    "mcp": {
+      "title": "MCP, state & human approval",
+      "course": "17-agentic-ai",
+      "requires": [
+        [
+          "agents",
+          2
+        ]
+      ],
+      "hours": 9
+    },
+    "ai-safety": {
+      "title": "AI safety & tool authorization",
+      "course": "17-agentic-ai",
+      "requires": [
+        [
+          "llm",
+          1
+        ]
+      ],
+      "hours": 6
+    },
+    "ai-host": {
+      "title": "Managed AI APIs & model deployment",
+      "course": "18-ai-infrastructure",
+      "requires": [
+        [
+          "cloud",
+          1
+        ],
+        [
+          "llm",
+          2
+        ]
+      ],
+      "hours": 7
+    },
+    "eval": {
+      "title": "AI evaluation & LLM observability",
+      "course": "19-mlops-llmops",
+      "requires": [
+        [
+          "llm",
+          2
+        ]
+      ],
+      "hours": 8
+    },
+    "gpu": {
+      "title": "GPU inference & model serving",
+      "course": "18-ai-infrastructure",
+      "requires": [
+        [
+          "docker",
+          2
+        ],
+        [
+          "llm",
+          1
+        ]
+      ],
+      "hours": 12
+    },
+    "ml": {
+      "title": "Machine learning fundamentals",
+      "course": "16-ai-engineering",
+      "requires": [
+        [
+          "python",
+          2
+        ]
+      ],
+      "hours": 12
+    },
+    "mlops": {
+      "title": "Model lifecycle & MLOps",
+      "course": "19-mlops-llmops",
+      "requires": [
+        [
+          "ml",
+          2
+        ],
+        [
+          "ci",
+          2
+        ]
+      ],
+      "hours": 10
+    }
+  },
+  "roles": {
+    "aws-architect": {
+      "name": "AWS Solutions Architect",
+      "cloud": "aws",
+      "required": [
+        [
+          "linux",
+          1
+        ],
+        [
+          "net",
+          3
+        ],
+        [
+          "web",
+          2
+        ],
+        [
+          "git",
+          1
+        ],
+        [
+          "cloud",
+          3
+        ],
+        [
+          "aws-iam",
+          3
+        ],
+        [
+          "aws-vpc",
+          3
+        ],
+        [
+          "aws-compute",
+          3
+        ],
+        [
+          "aws-storage",
+          3
+        ],
+        [
+          "aws-serverless",
+          3
+        ],
+        [
+          "security",
+          3
+        ],
+        [
+          "obs",
+          2
+        ],
+        [
+          "sre",
+          2
+        ],
+        [
+          "aws-architecture",
+          3
+        ]
+      ],
+      "electives": [
+        [
+          "iac",
+          2
+        ],
+        [
+          "docker",
+          1
+        ]
+      ],
+      "capstone": "Design a secure, resilient, cost-aware AWS application and explain its architecture."
+    },
+    "ai-engineer": {
+      "name": "AI Application Engineer",
+      "cloud": "choice",
+      "required": [
+        [
+          "linux",
+          1
+        ],
+        [
+          "net",
+          1
+        ],
+        [
+          "web",
+          2
+        ],
+        [
+          "git",
+          2
+        ],
+        [
+          "python",
+          3
+        ],
+        [
+          "api",
+          2
+        ],
+        [
+          "sql",
+          2
+        ],
+        [
+          "backend",
+          2
+        ],
+        [
+          "auth",
+          2
+        ],
+        [
+          "testing",
+          2
+        ],
+        [
+          "docker",
+          2
+        ],
+        [
+          "llm",
+          3
+        ],
+        [
+          "rag",
+          3
+        ],
+        [
+          "ai-safety",
+          2
+        ],
+        [
+          "ai-host",
+          2
+        ],
+        [
+          "ci",
+          2
+        ],
+        [
+          "eval",
+          3
+        ]
+      ],
+      "electives": [
+        [
+          "agents",
+          2
+        ]
+      ],
+      "capstone": "Build and evaluate a secure RAG application with citations."
+    },
+    "agentic-ai": {
+      "name": "Agentic AI Engineer",
+      "cloud": "choice",
+      "required": [
+        [
+          "linux",
+          1
+        ],
+        [
+          "git",
+          2
+        ],
+        [
+          "python",
+          3
+        ],
+        [
+          "api",
+          3
+        ],
+        [
+          "backend",
+          2
+        ],
+        [
+          "auth",
+          2
+        ],
+        [
+          "testing",
+          2
+        ],
+        [
+          "docker",
+          2
+        ],
+        [
+          "llm",
+          3
+        ],
+        [
+          "rag",
+          2
+        ],
+        [
+          "agents",
+          3
+        ],
+        [
+          "mcp",
+          3
+        ],
+        [
+          "ai-safety",
+          3
+        ],
+        [
+          "ai-host",
+          2
+        ],
+        [
+          "eval",
+          3
+        ],
+        [
+          "ci",
+          2
+        ]
+      ],
+      "electives": [
+        [
+          "sql",
+          2
+        ]
+      ],
+      "capstone": "Build an agent with tools, persisted state and human approval."
+    },
+    "frontend": {
+      "name": "Frontend Developer",
+      "cloud": "none",
+      "required": [
+        [
+          "web",
+          2
+        ],
+        [
+          "git",
+          2
+        ],
+        [
+          "html",
+          3
+        ],
+        [
+          "js",
+          3
+        ],
+        [
+          "react",
+          3
+        ],
+        [
+          "ui-test",
+          2
+        ],
+        [
+          "auth",
+          1
+        ],
+        [
+          "ci",
+          2
+        ]
+      ],
+      "electives": [
+        [
+          "docker",
+          1
+        ],
+        [
+          "deploy",
+          1
+        ]
+      ],
+      "capstone": "Build an accessible responsive application consuming a REST API."
+    },
+    "backend": {
+      "name": "Backend Developer (Python)",
+      "cloud": "choice",
+      "required": [
+        [
+          "linux",
+          2
+        ],
+        [
+          "web",
+          2
+        ],
+        [
+          "git",
+          2
+        ],
+        [
+          "python",
+          3
+        ],
+        [
+          "api",
+          3
+        ],
+        [
+          "backend",
+          3
+        ],
+        [
+          "auth",
+          3
+        ],
+        [
+          "testing",
+          3
+        ],
+        [
+          "sql",
+          3
+        ],
+        [
+          "db",
+          3
+        ],
+        [
+          "cache",
+          2
+        ],
+        [
+          "docker",
+          2
+        ],
+        [
+          "ci",
+          2
+        ],
+        [
+          "obs",
+          2
+        ],
+        [
+          "deploy",
+          2
+        ],
+        [
+          "design",
+          3
+        ],
+        [
+          "security",
+          2
+        ]
+      ],
+      "electives": [
+        [
+          "k8s",
+          1
+        ]
+      ],
+      "capstone": "Build a secure async API with a database, caching and tests."
+    },
+    "fullstack": {
+      "name": "Full Stack Developer (Python + React)",
+      "cloud": "choice",
+      "required": [
+        [
+          "linux",
+          1
+        ],
+        [
+          "web",
+          2
+        ],
+        [
+          "git",
+          2
+        ],
+        [
+          "html",
+          3
+        ],
+        [
+          "js",
+          3
+        ],
+        [
+          "react",
+          3
+        ],
+        [
+          "ui-test",
+          2
+        ],
+        [
+          "python",
+          3
+        ],
+        [
+          "api",
+          3
+        ],
+        [
+          "backend",
+          3
+        ],
+        [
+          "auth",
+          3
+        ],
+        [
+          "testing",
+          2
+        ],
+        [
+          "sql",
+          3
+        ],
+        [
+          "db",
+          2
+        ],
+        [
+          "docker",
+          2
+        ],
+        [
+          "ci",
+          2
+        ],
+        [
+          "deploy",
+          2
+        ],
+        [
+          "obs",
+          2
+        ]
+      ],
+      "electives": [
+        [
+          "cache",
+          2
+        ],
+        [
+          "design",
+          2
+        ]
+      ],
+      "capstone": "Deploy an integrated frontend, API and database application."
+    },
+    "devops": {
+      "name": "DevOps Engineer",
+      "cloud": "choice",
+      "required": [
+        [
+          "linux",
+          3
+        ],
+        [
+          "net",
+          3
+        ],
+        [
+          "shell",
+          3
+        ],
+        [
+          "python",
+          2
+        ],
+        [
+          "git",
+          3
+        ],
+        [
+          "cloud",
+          3
+        ],
+        [
+          "docker",
+          3
+        ],
+        [
+          "iac",
+          3
+        ],
+        [
+          "config",
+          2
+        ],
+        [
+          "k8s",
+          3
+        ],
+        [
+          "ci",
+          3
+        ],
+        [
+          "gitops",
+          3
+        ],
+        [
+          "security",
+          3
+        ],
+        [
+          "obs",
+          3
+        ],
+        [
+          "sre",
+          2
+        ]
+      ],
+      "electives": [
+        [
+          "platform",
+          2
+        ]
+      ],
+      "capstone": "Create a secure delivery pipeline with infrastructure, deployment and rollback."
+    },
+    "platform": {
+      "name": "Platform Engineer",
+      "cloud": "choice",
+      "required": [
+        [
+          "linux",
+          3
+        ],
+        [
+          "net",
+          3
+        ],
+        [
+          "shell",
+          2
+        ],
+        [
+          "python",
+          2
+        ],
+        [
+          "git",
+          3
+        ],
+        [
+          "cloud",
+          3
+        ],
+        [
+          "docker",
+          3
+        ],
+        [
+          "iac",
+          3
+        ],
+        [
+          "k8s",
+          3
+        ],
+        [
+          "ci",
+          3
+        ],
+        [
+          "gitops",
+          3
+        ],
+        [
+          "platform",
+          3
+        ],
+        [
+          "security",
+          3
+        ],
+        [
+          "obs",
+          3
+        ],
+        [
+          "sre",
+          2
+        ],
+        [
+          "design",
+          2
+        ]
+      ],
+      "electives": [
+        [
+          "config",
+          2
+        ]
+      ],
+      "capstone": "Build a self-service developer platform with a golden path."
+    },
+    "sre": {
+      "name": "Site Reliability Engineer",
+      "cloud": "choice",
+      "required": [
+        [
+          "linux",
+          3
+        ],
+        [
+          "net",
+          3
+        ],
+        [
+          "shell",
+          2
+        ],
+        [
+          "python",
+          2
+        ],
+        [
+          "git",
+          2
+        ],
+        [
+          "cloud",
+          2
+        ],
+        [
+          "docker",
+          2
+        ],
+        [
+          "k8s",
+          3
+        ],
+        [
+          "obs",
+          3
+        ],
+        [
+          "sre",
+          3
+        ],
+        [
+          "security",
+          2
+        ],
+        [
+          "design",
+          3
+        ],
+        [
+          "ci",
+          2
+        ]
+      ],
+      "electives": [
+        [
+          "iac",
+          2
+        ],
+        [
+          "gitops",
+          2
+        ]
+      ],
+      "capstone": "Instrument a service, define SLOs and run an incident recovery exercise."
+    },
+    "data": {
+      "name": "Data Engineer",
+      "cloud": "choice",
+      "required": [
+        [
+          "linux",
+          1
+        ],
+        [
+          "git",
+          2
+        ],
+        [
+          "python",
+          3
+        ],
+        [
+          "sql",
+          3
+        ],
+        [
+          "db",
+          3
+        ],
+        [
+          "etl",
+          3
+        ],
+        [
+          "stream",
+          3
+        ],
+        [
+          "orchestration",
+          3
+        ],
+        [
+          "cloud",
+          2
+        ],
+        [
+          "docker",
+          2
+        ],
+        [
+          "ci",
+          2
+        ],
+        [
+          "obs",
+          2
+        ],
+        [
+          "security",
+          2
+        ]
+      ],
+      "electives": [
+        [
+          "design",
+          2
+        ]
+      ],
+      "capstone": "Build an incremental batch and streaming pipeline with data quality checks."
+    },
+    "mlops": {
+      "name": "MLOps / LLMOps Engineer",
+      "cloud": "choice",
+      "required": [
+        [
+          "linux",
+          2
+        ],
+        [
+          "git",
+          2
+        ],
+        [
+          "python",
+          3
+        ],
+        [
+          "cloud",
+          2
+        ],
+        [
+          "docker",
+          3
+        ],
+        [
+          "ci",
+          3
+        ],
+        [
+          "ml",
+          2
+        ],
+        [
+          "mlops",
+          3
+        ],
+        [
+          "llm",
+          2
+        ],
+        [
+          "ai-host",
+          2
+        ],
+        [
+          "eval",
+          3
+        ],
+        [
+          "obs",
+          3
+        ],
+        [
+          "security",
+          2
+        ]
+      ],
+      "electives": [
+        [
+          "k8s",
+          2
+        ],
+        [
+          "gpu",
+          2
+        ]
+      ],
+      "capstone": "Implement model release, evaluation, monitoring and rollback."
+    }
+  }
+}
