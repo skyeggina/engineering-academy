@@ -67,6 +67,10 @@ Common rack heights include 42U and 48U; actual sizes vary. A 2U machine occupie
 
 ## 2. Inside the Rack
 
+![Simplified front elevation of an equipment rack, with top-of-rack switches, management switch, patch panel, rack-mounted servers, blanking panels, and side-mounted PDUs. Rack units count upward from the bottom.](diagrams/rack-elevation.svg)
+
+[Open full-size SVG](diagrams/rack-elevation.svg) · [Editable Draw.io source](diagrams/rack-elevation.drawio)
+
 | Component | Role |
 | --- | --- |
 | Server | Provides CPU, memory, storage, network interfaces, and possibly accelerators |
@@ -132,9 +136,18 @@ Two properly designed independent paths can provide redundancy. Two plugs alone 
 
 ## 4. Connecting Racks
 
-A common datacenter network uses a two-tier leaf-spine fabric. Leaf switches connect endpoints; spine switches interconnect leaves.
+A common datacenter network uses a two-tier leaf-spine fabric. **Leaf and spine describe architectural roles, not separate equipment categories.** In a modern routed Ethernet fabric, both are typically Layer 3 switches.
 
-![Both leaf switches connect to both spine switches. Each rack connects to its leaf; border connectivity links the spines with external networks.](diagrams/leaf-spine-fabric.svg)
+| Device | Typical equipment | Responsibility |
+| --- | --- | --- |
+| Leaf | L3 switch in a routed fabric; endpoint access can also use L2 switching | Connects servers and uplinks to every spine |
+| Spine | High-speed L3 switch | Interconnects leaves and forwards traffic across the fabric |
+| Border | Border router or border leaf switch | Connects the fabric with external networks |
+| Management switch | Ethernet switch (L2 or L3 as required) | Connects out-of-band management endpoints |
+
+L2 switching forwards Ethernet frames within a Layer 2 domain; L3 routing forwards IP packets between networks. An L3 switch can perform both. The illustration uses a representative dedicated border router; actual fabrics may attach external networks through border leaves instead. The shown links do not prescribe a particular routing protocol, vendor or physical equipment model.
+
+![Both L3 leaf switches connect to both L3 spine switches. Each rack connects to its leaf. A representative border router provides external connectivity.](diagrams/leaf-spine-fabric.svg)
 
 [Open full-size SVG](diagrams/leaf-spine-fabric.svg) · [Editable Draw.io source](diagrams/leaf-spine-fabric.drawio)
 
@@ -264,8 +277,8 @@ Prioritize shared dependencies while testing the hypothesis: rack switching, VLA
 | Rack address | Physical location |
 | Host NIC | Host network connection |
 | BMC | Hardware management independent of the host OS |
-| Leaf / ToR | Connects server interfaces |
-| Spine | Interconnects leaf switches |
+| Leaf / ToR | Typically connects server interfaces; leaf is a fabric role, ToR is a placement convention |
+| Spine | Typically an L3 switch interconnecting leaves |
 | PSU / PDU | Device power supply / rack power distribution |
 | Inventory | Recorded identity, location, and connections |
 | Access gateway | Controlled entry to protected resources |
