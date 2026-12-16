@@ -35,8 +35,8 @@ Use Astral uv by default for new Python labs, mini-projects and reusable automat
 
 - Read website/README.md before website edits and templates/module/diagrams/README.md before creating diagrams.
 - Keep Markdown canonical; the Astro + Starlight website should derive HTML, navigation and assets during its build. Never hand-edit generated content or duplicate lesson text.
-- Maintain responsive mobile, tablet, desktop, 4K and ultrawide layouts; comfortable reading widths; accessible keyboard navigation; light, grey, dark and system themes with remembered choice.
-- Code boxes stay near-black in all reading themes, GitHub Dark syntax highlighting, JetBrains Mono, copy, line numbers and filename/language headers where useful. Use a single tabbed macOS/Windows/Linux block when commands differ, remember OS preference, and preserve readable Markdown on GitHub.
+- Maintain responsive mobile, tablet, desktop, 4K and ultrawide layouts; comfortable reading widths; accessible keyboard navigation; a single GitHub-inspired dark theme with emerald/light-green accents. Do not restore light, grey, system or user-selectable themes unless explicitly requested.
+- Code boxes stay near-black in the single dark theme, GitHub Dark syntax highlighting, JetBrains Mono, copy, line numbers and filename/language headers where useful. Use a single tabbed macOS/Windows/Linux block when commands differ, remember OS preference, and preserve readable Markdown on GitHub.
 - Use scalable SVG with viewBox, labels and directional protocol arrows; official service/technology icons only where permitted; editable Draw.io source when useful; self-contained animated SVG, static/reduced-motion alternative, GIF fallback as needed. Website diagram viewer should support expansion, zoom/pan and appropriate playback controls. Keep third-party attribution; do not imply endorsement. SEO enhancements are deferred unless requested.
 - Do not add frameworks, change design standards or restructure folders without explicit maintainer approval. Pending features must not be described as deployed.
 
