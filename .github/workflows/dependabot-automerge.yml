@@ -52,8 +52,8 @@ jobs:
           main = api(f"repos/{repo}/git/ref/heads/main")["object"]["sha"]
           if pr["base"]["sha"] != main: stop("base moved")
           rules = api(f"repos/{repo}/rules/branches/main")
-          if not any(r["type"] == "required_status_checks" and r["parameters"].get("strict_required_status_checks_policy") and any(c["context"] == "build" and c.get("integration_id") == 15368 for c in r["parameters"]["required_status_checks"]) for r in rules):
-              stop("strict build check from GitHub Actions is not enforced")
+          if not any(r["type"] == "required_status_checks" and r["parameters"].get("strict_required_status_checks_policy") and {"build", "python-validation"} <= {c["context"] for c in r["parameters"]["required_status_checks"] if c.get("integration_id") == 15368} for r in rules):
+              stop("strict website and Python checks from GitHub Actions are not enforced")
           if not any(r["type"] == "pull_request" for r in rules): stop("PR rule missing")
           if not any(r["type"] == "non_fast_forward" for r in rules): stop("force-push protection missing")
           # Read data only from GitHub's API. Do not run any PR source, scripts or artifacts.
