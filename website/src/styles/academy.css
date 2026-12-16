@@ -12,12 +12,21 @@
 .academy-theme select{font:inherit;font-size:.85rem;border:1px solid var(--sl-color-gray-5);background:var(--sl-color-bg);color:var(--sl-color-text);border-radius:6px;padding:.35rem}
 .academy-license{font-size:.8rem;color:var(--sl-color-gray-3)}
 .academy-expand{display:block;margin:.4rem 0 1rem;padding:.35rem .7rem;border:1px solid var(--sl-color-gray-5);border-radius:.4rem;background:var(--sl-color-bg);color:var(--sl-color-text);cursor:pointer}
-.academy-diagram-dialog{width:min(96vw,1500px);height:90vh;max-width:none;background:var(--sl-color-bg);color:var(--sl-color-text);border:1px solid var(--sl-color-gray-5);border-radius:.7rem}
+.academy-diagram-dialog{width:min(96vw,1500px);height:90vh;max-width:96vw;max-height:90vh;box-sizing:border-box;padding:1rem;background:var(--sl-color-bg);color:var(--sl-color-text);border:1px solid var(--sl-color-gray-5);border-radius:.7rem}
 .academy-diagram-dialog::backdrop{background:#000a}
-.academy-diagram-dialog button{padding:.5rem;margin-right:1rem}
-.academy-diagram-viewport{overflow:auto;height:calc(100% - 3rem);touch-action:pan-x pan-y}
-.academy-mermaid{overflow:auto;margin:1rem 0}
-.academy-mermaid svg{min-width:300px}
+.academy-diagram-dialog[open]{display:flex;flex-direction:column;gap:.75rem}
+.academy-diagram-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem;flex:none}
+.academy-diagram-toolbar button{padding:.45rem .75rem;border:1px solid var(--sl-color-gray-5);border-radius:.4rem;color:inherit;background:var(--sl-color-bg);cursor:pointer}
+.academy-diagram-toolbar input{max-width:45%}
+.academy-diagram-viewport{overflow:auto;flex:1;min-height:0;min-width:0;touch-action:pan-x pan-y}
+.academy-mermaid{display:block;box-sizing:border-box;margin:1rem 0;max-width:100%;min-width:0}
+.academy-diagram-inline{overflow:hidden;max-width:100%;min-width:0;border-radius:.5rem;background:#161b22;border:1px solid #30363d;padding:.5rem}
+.academy-diagram-stage{box-sizing:border-box;min-width:0;background:#161b22;color:#e6edf3}
+.academy-diagram-stage > svg{display:block;width:100%;max-width:100%;min-width:0;height:auto;margin:0 auto}
+.academy-image-stage > img{display:block;width:100%;height:auto;max-width:none;margin:0 auto}
+.academy-mermaid-source{max-width:100%;min-width:0;margin-top:.5rem}
+.academy-mermaid-source summary{cursor:pointer;font-size:.85rem;color:var(--sl-color-text)}
+.academy-mermaid-source .expressive-code{margin-top:.5rem}
 academy-os-code{display:block;background:#0d1117;color:#e6edf3;border:1px solid #30363d;border-radius:9px;overflow:hidden;margin:1rem 0}
 .os-tabs{display:flex;background:#161b22;overflow:auto}
 .os-tabs button{flex:1;background:none;border:0;color:#a8b3c3;padding:.8rem .6rem;font:600 .85rem Inter,sans-serif;white-space:nowrap;border-bottom:3px solid transparent;cursor:pointer}
