@@ -1,7 +1,8 @@
 name: Academy website
 on:
   pull_request:
-    branches: [main]
+    # Also validate stacked security migration PRs against the automation branch.
+    branches: [main, ci/dependency-management]
   push:
     branches: [main]
   workflow_dispatch:
@@ -20,7 +21,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '22.23.5'
       - name: Install dependencies
         id: install
         run: |
