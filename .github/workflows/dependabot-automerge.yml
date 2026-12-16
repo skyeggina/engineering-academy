@@ -1,0 +1,108 @@
+name: Guarded Dependabot patch merge
+on:
+  workflow_run:
+    workflows: ["Academy website"]
+    types: [completed]
+permissions:
+  contents: read
+concurrency:
+  group: dependency-patch-merge
+  cancel-in-progress: false
+jobs:
+  merge:
+    if: ${{ vars.ACADEMY_PATCH_AUTOMERGE == 'true' && github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    steps:
+      - name: Verify exact patch and protected-branch checks, then merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import os, json, subprocess, re, base64
+          def api(path, *args):
+              return json.loads(subprocess.check_output(["gh", "api", path, *args], text=True))
+          def stop(reason):
+              print("No automatic merge:", reason)
+              raise SystemExit(0)
+          repo = os.environ["GH_REPO"]
+          event = json.load(open(os.environ["GITHUB_EVENT_PATH"]))
+          run = event["workflow_run"]
+          if run.get("path") != ".github/workflows/deploy-website.yml" or run["event"] != "pull_request" or run["conclusion"] != "success":
+              stop("unexpected workflow")
+          prs = run.get("pull_requests", [])
+          if len(prs) != 1: stop("cannot uniquely identify PR")
+          number = prs[0]["number"]
+          pr = api(f"repos/{repo}/pulls/{number}")
+          sha = pr["head"]["sha"]
+          if (pr["state"] != "open" or pr["draft"] or pr["user"]["login"] != "dependabot[bot]"
+              or pr["user"]["type"] != "Bot" or pr["base"]["ref"] != "main"
+              or pr["head"]["repo"]["full_name"] != repo or not pr["head"]["ref"].startswith("dependabot/npm_and_yarn/website/")
+              or sha != run["head_sha"]):
+              stop("not a current first-party Dependabot npm PR")
+          if pr["changed_files"] != 2: stop("only manifest plus lockfile allowed")
+          files = api(f"repos/{repo}/pulls/{number}/files?per_page=100")
+          if {f["filename"] for f in files} != {"website/package.json", "website/package-lock.json"} or any(f["status"] != "modified" for f in files):
+              stop("unexpected files")
+          # Require current main and an active strict required build check; never use admin bypass.
+          main = api(f"repos/{repo}/git/ref/heads/main")["object"]["sha"]
+          if pr["base"]["sha"] != main: stop("base moved")
+          rules = api(f"repos/{repo}/rules/branches/main")
+          if not any(r["type"] == "required_status_checks" and r["parameters"].get("strict_required_status_checks_policy") and {"build", "python-validation"} <= {c["context"] for c in r["parameters"]["required_status_checks"] if c.get("integration_id") == 15368} for r in rules):
+              stop("strict website and Python checks from GitHub Actions are not enforced")
+          if not any(r["type"] == "pull_request" for r in rules): stop("PR rule missing")
+          if not any(r["type"] == "non_fast_forward" for r in rules): stop("force-push protection missing")
+          # Read data only from GitHub's API. Do not run any PR source, scripts or artifacts.
+          def read(path, ref):
+              data = api(f"repos/{repo}/contents/{path}?ref={ref}")
+              if data.get("encoding") != "base64": stop("cannot inspect complete file")
+              return json.loads(base64.b64decode(data["content"]))
+          old, new = (read("website/package.json", s) for s in (main, sha))
+          allow = {"@fontsource/inter", "@fontsource/jetbrains-mono", "simple-icons"}
+          def version(s):
+              m = re.fullmatch(r"(\^|~)?([1-9][0-9]*)\.([0-9]+)\.([0-9]+)", str(s))
+              return (m.group(1) or "", int(m.group(2)), int(m.group(3)), int(m.group(4))) if m else None
+          def patch(a,b):
+              x,y = version(a),version(b)
+              return bool(x and y and x[:3] == y[:3] and y[3] > x[3])
+          olddeps,newdeps = old.get("dependencies",{}),new.get("dependencies",{})
+          changed = {k for k in set(olddeps)|set(newdeps) if olddeps.get(k)!=newdeps.get(k)}
+          if not changed or not changed <= allow or not all(patch(olddeps.get(k), newdeps.get(k)) for k in changed):
+              stop("not strictly allowlisted stable patch updates")
+          if {k:v for k,v in old.items() if k!="dependencies"} != {k:v for k,v in new.items() if k!="dependencies"}:
+              stop("other manifest changes")
+          a,b = (read("website/package-lock.json", s) for s in (main,sha))
+          ap,bp = a.get("packages"),b.get("packages")
+          if not isinstance(ap,dict) or not isinstance(bp,dict) or a.get("lockfileVersion") != 3 or b.get("lockfileVersion") != 3 or set(ap)!=set(bp):
+              stop("lockfile format or package set changed")
+          if {k:v for k,v in a.items() if k!="packages"} != {k:v for k,v in b.items() if k!="packages"}:
+              stop("lockfile metadata changed")
+          if ap.get("",{}).get("dependencies") != olddeps or bp.get("",{}).get("dependencies") != newdeps:
+              stop("lockfile root does not match manifest")
+          if {k:v for k,v in ap[""].items() if k!="dependencies"} != {k:v for k,v in bp[""].items() if k!="dependencies"}:
+              stop("lockfile root metadata changed")
+          for key in ap:
+              if not key or ap[key]==bp[key]: continue
+              name = key.removeprefix("node_modules/")
+              if name not in changed or not patch(ap[key].get("version"),bp[key].get("version")):
+                  stop("transitive or non-patch lockfile change")
+              if {k:v for k,v in ap[key].items() if k not in {"version","resolved","integrity"}} != {k:v for k,v in bp[key].items() if k not in {"version","resolved","integrity"}}:
+                  stop("package metadata changed")
+          for name in changed:
+              key = "node_modules/"+name
+              if key not in ap or not patch(ap[key].get("version"),bp[key].get("version")):
+                  stop("lockfile does not contain an actual patch upgrade")
+          # A known security update is always reviewed. Labels are supplementary; security alerts remain enabled.
+          if any("security" in l["name"].lower() for l in pr.get("labels",[])) or re.search(r"security|CVE-|GHSA-", pr["title"]+"\\n"+(pr.get("body") or ""), re.I):
+              stop("security update requires review")
+          # Strict branch rules reject stale bases / missing checks. The SHA guard rejects head changes.
+          result = api(f"repos/{repo}/pulls/{number}/merge", "-X", "PUT", "-f", f"sha={sha}", "-f", "merge_method=merge")
+          if not result.get("merged"): raise SystemExit("Merge not performed")
+          print("Merged eligible patch PR", number)
+          # GITHUB_TOKEN merges may not trigger push workflows. Dispatch explicit validation/deployment.
+          subprocess.run(["gh","workflow","run","deploy-website.yml","--ref","main"],check=True)
+          PY

@@ -12,3 +12,5 @@ Set up once; install additional tools only when a course requires them.
 Suggested starting resources: 8 GB RAM for basic labs; 16 GB or more for concurrent VMs and clusters. Actual needs depend on workload. Local LLMs are optional and have model-dependent requirements.
 
 Keep cloud billing disabled unless a lab explicitly requires paid resources. Use a sandbox, not employer infrastructure.
+
+For Python, AI, data and automation labs, use the [shared uv setup guide](python/README.md). Install only what your chosen role needs.

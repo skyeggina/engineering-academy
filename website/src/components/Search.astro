@@ -1,0 +1,13 @@
+---
+import Default from '@astrojs/starlight/components/Search.astro';
+---
+<Default {...Astro.props} />
+<script is:inline>
+  // The upstream search button's nested shortcut text can conflict with its
+  // accessible name. Keep the Search label and functioning keyboard shortcuts;
+  // remove only the redundant visual shortcut badge from inside the button.
+  for (const button of document.querySelectorAll('button[data-open-modal]')) {
+    button.querySelector('kbd')?.remove();
+    button.querySelector('span')?.removeAttribute('aria-hidden');
+  }
+</script>

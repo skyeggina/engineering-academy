@@ -7,3 +7,5 @@
 5. Follow [Linux server](../linux/README.md) and [local Kubernetes](../kubernetes/README.md) as needed.
 
 References: [Multipass](https://canonical.com/multipass/docs), [Docker](https://docs.docker.com/desktop/setup/install/mac-install/), [Colima](https://github.com/abiosoft/colima). Not yet executed in this repository.
+
+For Python-dependent labs, follow [uv setup](../python/README.md) in the environment where you run the lab.

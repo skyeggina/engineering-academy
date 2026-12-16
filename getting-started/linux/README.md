@@ -19,3 +19,5 @@ cat /etc/os-release
 For remote servers use SSH keys, a non-root account and restricted inbound access. Do not expose services publicly by default. Stop the VM with `multipass stop academy-linux` when finished (from the host). Delete only when you no longer need its data.
 
 See [existing Linux lab](../../docs/linux/labs/linux-architecture-multipass.md). Setup commands are proposed, not newly tested.
+
+For Python-dependent labs, follow [uv setup](../python/README.md) in the environment where you run the lab.

@@ -1,0 +1,39 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /website
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    allow:
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-patch"
+          - "version-update:semver-minor"
+    groups:
+      astro-framework:
+        patterns: ["astro", "@astrojs/*", "@expressive-code/*"]
+        update-types: ["minor", "patch"]
+      low-risk-patches:
+        patterns: ["@fontsource/inter", "@fontsource/jetbrains-mono", "simple-icons"]
+        update-types: ["patch"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+
+  # Register each actual independent uv project when its pyproject.toml and uv.lock
+  # are committed. No Python project manifests exist yet.
+  # - package-ecosystem: uv
+  #   directory: /courses/02-programming/modules/01-python/lab
+  #   schedule:
+  #     interval: weekly
+  #     day: monday
+  #   open-pull-requests-limit: 5
+  #   allow:
+  #     - dependency-name: "*"
+  #       update-types:
+  #         - "version-update:semver-patch"
+  #         - "version-update:semver-minor"
