@@ -1,10 +1,24 @@
 # Dependency management and activation
 
-Weekly Monday npm and Actions version updates. Routine npm minor/patch updates are proposed; framework packages are grouped. Major changes and non-allowlisted packages require human review. Dependabot security updates and alerts must stay enabled; routine version restrictions do not turn them off. Review security updates promptly, including any necessary major migration. Do not dismiss PR #5 before checking the security alert that may have triggered it.
+Weekly Monday version updates for npm, GitHub Actions and each registered uv project. Keep routine patch/minor updates in targeted groups. Routine major version updates are excluded from automatic scheduling; review major upgrades individually in dedicated, manually approved PRs, including existing bot PRs. Dependabot's allow.update-types applies to version updates, not security updates. Security updates and alerts must stay enabled; review them promptly even if a major upgrade is required. Do not close a security PR simply to reduce PR count.
+
+## Routine update groups
+
+| Group | Updates | Review |
+| --- | --- | --- |
+| astro-framework | Astro, @astrojs/* and @expressive-code/* minor/patch | Manual |
+| low-risk-patches | Fontsource Inter, JetBrains Mono and Simple Icons patches only | Existing guarded eligibility rules |
+| npm-routine | Remaining npm minor/patch updates | Manual |
+| actions-routine | GitHub Actions minor/patch updates | Manual |
+| python-routine | Minor/patch updates per registered uv project | Manual |
+
+Dependabot uses the first matching group, so keep the framework and allowlisted patch groups ahead of the npm catch-all. Every group applies only to version updates; do not group or delay urgent security updates through these rules. Cap routine open PRs at three for npm and one for GitHub Actions or each future uv project. These are version-update limits, not a cap on security PRs or all repository PRs. A major-only action reference such as @v4 may not produce minor/patch PRs. Maintain major upgrades through explicit compatibility review and a dedicated PR.
+
+Existing PRs #9–#14 are not closed or merged by this change. Dependabot may reconcile old routine PRs after the new configuration reaches main. Review their security context and release notes before deciding whether to keep, replace or close them. Major upgrades of deployment actions need deployment-path validation, not just PR checks.
 
 ## Python dependency standard
 
-New Python projects use uv with an independent pyproject.toml, uv.lock and .python-version, plus locked Ruff, Pytest, Pyright and pip-audit dev dependencies. Python 3.12 is the initial teaching default; choose another supported version when a lab requires it. Add the actual project directory under a weekly uv Dependabot entry in the same PR. There are no tracked Python project manifests at the time this policy is introduced, so the configuration documents an example rather than scheduling updates against nonexistent directories. All Python dependency PRs require review; the existing auto-merge allowlist is npm-only.
+New Python projects use uv with an independent pyproject.toml, uv.lock and .python-version, plus locked Ruff, Pytest, Pyright and pip-audit dev dependencies. Python 3.12 is the initial teaching default; choose another supported version when a lab requires it. Add the actual project directory under a weekly uv Dependabot entry with the python-routine group and one routine open PR limit in the same PR. There are no tracked Python project manifests at the time this policy is introduced, so the configuration documents an example rather than scheduling updates against nonexistent directories. All Python dependency PRs require review; the existing auto-merge allowlist is npm-only.
 
 The Python CI job discovers tracked pyproject.toml files, requires a committed lockfile and version file, runs locked sync, lint, formatting, type checks, tests and vulnerability scanning for each independent project. A repository without Python projects reports that explicitly. Standard-library standalone scripts are exempt from project creation, not from validation appropriate to their purpose. Do not use an unpinned tool download to bypass project dependencies. See [Python setup](../getting-started/python/README.md).
 
