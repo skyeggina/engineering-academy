@@ -1,6 +1,6 @@
 # Engineering Academy
 
-Learn. Design. Build. Share.
+**One Foundation. Multiple Destinations.**
 
 A practical open engineering knowledge base covering DevOps, cloud, SRE, data and AI engineering. Courses progress from fundamentals to hands-on implementation, production design and interview practice.
 
@@ -18,6 +18,8 @@ A practical open engineering knowledge base covering DevOps, cloud, SRE, data an
 - [Course authoring templates](templates/README.md)
 
 ## Choose your learning path
+
+[Build a personalized learning roadmap on the website](https://skyeggina.github.io/engineering-academy/#planner). Select a target role, preferred cloud where relevant, weekly study time and existing skills. The initial planner uses proposed module requirements; course outlines and curriculum gaps are labeled explicitly.
 
 ![Engineering Academy animated roadmap showing connected learning routes, technology logos and all 20 courses](assets/roadmap/engineering-roadmap.svg)
 

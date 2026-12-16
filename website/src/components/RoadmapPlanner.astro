@@ -1,0 +1,78 @@
+---
+import catalog from '../../../roles/roadmaps.json';
+const base=import.meta.env.BASE_URL.replace(/\/$/,'')+'/';
+---
+<academy-roadmap id="planner" data-base={base}>
+<section class="planner" aria-labelledby="planner-title">
+  <div class="intro"><p class="kicker">YOUR CAREER. YOUR PATH.</p><h2 id="planner-title">Build your learning roadmap</h2><p>Choose a destination, tell us what you know, and focus on your next skill gaps.</p></div>
+  <div class="workspace">
+    <form class="controls">
+      <label for="career">1. Target role</label>
+      <select id="career" name="career">{Object.entries(catalog.roles).map(([id,r])=><option value={id}>{r.name}</option>)}</select>
+      <label for="cloud">2. Preferred cloud</label>
+      <select id="cloud" name="cloud"><option value="AWS">AWS</option><option value="Azure">Azure</option><option value="Google Cloud">Google Cloud</option><option value="Provider-neutral">Provider-neutral</option></select>
+      <p class="help" id="cloud-help">Cloud choice sets the context for relevant modules.</p>
+      <label for="hours">3. Weekly study time</label>
+      <div class="time"><input id="hours" name="hours" type="range" min="2" max="30" value="8" step="1"/><output for="hours" id="hours-value">8 h</output></div>
+      <label class="electives"><input id="electives" type="checkbox"/> Include elective topics</label>
+      <details><summary>4. Already know some skills?</summary><p class="help">Check only modules where you already meet the displayed target depth. These become review items rather than new study.</p><div id="known"></div></details>
+      <button type="submit" class="primary">Generate my roadmap →</button>
+      <p class="help">No sign-in. Your choices stay in this browser session.</p>
+    </form>
+    <div class="result" aria-live="polite" aria-atomic="false">
+      <div id="summary"></div><div id="path"></div><div id="capstone"></div>
+    </div>
+  </div>
+  <p class="notice">Initial role profiles are proposed curricula. Course links open existing outlines; missing subjects are marked as curriculum gaps. Study hours are rough estimates, not a promise of job readiness.</p>
+  <noscript>Enable JavaScript to personalize the roadmap, or <a href={base+'courses/'}>browse the course catalog</a>.</noscript>
+</section></academy-roadmap>
+<script>
+import catalog from '../../../roles/roadmaps.json';
+class AcademyRoadmap extends HTMLElement {
+ connectedCallback(){
+  if(this.dataset.ready)return;this.dataset.ready='true';
+  const q=(id:string)=>this.querySelector('#'+id)!;
+  const form=this.querySelector('form')!;
+  const role=q('career') as HTMLSelectElement, cloud=q('cloud') as HTMLSelectElement, hours=q('hours') as HTMLInputElement, electives=q('electives') as HTMLInputElement;
+  const modules=catalog.modules as Record<string,{title:string;course:string|null;requires:(string|number)[][];hours:number}>;
+  const profiles=catalog.roles as Record<string,{name:string;cloud:string;required:(string|number)[][];electives:(string|number)[][];capstone:string}>;
+  const checked=new Map<string,number>();
+  const depths=['','Awareness','Practitioner','Advanced'];
+  const make=(tag:string,text?:string,cls?:string)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
+  function plan(r:typeof profiles[string]){
+   const levels=new Map<string,number>(),active=new Set<string>();
+   function include(id:string,level:number){if(active.has(id))throw Error('Dependency cycle: '+id);if(!modules[id])throw Error('Unknown module: '+id);if((levels.get(id)||0)>=level)return;active.add(id);for(const [p,l] of modules[id].requires)include(String(p),Number(l));active.delete(id);levels.set(id,level)}
+   for(const [id,l] of [...r.required,...(electives.checked?r.electives:[])])include(String(id),Number(l));
+   // Topological order: prerequisites always precede dependents, including upgrades.
+   const sorted:string[]=[],done=new Set<string>();function visit(id:string){if(done.has(id))return;for(const [p] of modules[id].requires)visit(String(p));done.add(id);sorted.push(id)}for(const id of levels.keys())visit(id);
+   return sorted.map(id=>({id,...modules[id],level:levels.get(id)!}));
+  }
+  function controls(){
+   const r=profiles[role.value];cloud.disabled=r.cloud!=='choice';if(r.cloud==='aws')cloud.value='AWS';if(r.cloud==='none')cloud.value='Provider-neutral';
+   q('cloud-help').textContent=r.cloud==='aws'?'AWS is required for this role.':r.cloud==='none'?'Cloud provider selection is not required for this role.':'Provider context for cloud and deployment topics; not a complete provider-specific curriculum.';
+   const list=q('known');list.replaceChildren();for(const m of plan(r)){const label=make('label',undefined,'known-skill');const cb=document.createElement('input');cb.type='checkbox';cb.checked=(checked.get(m.id)||0)>=m.level;cb.addEventListener('change',()=>{if(cb.checked)checked.set(m.id,m.level);else checked.delete(m.id);render()});label.append(cb,document.createTextNode(m.title+' · L'+m.level));list.append(label)}
+  }
+  const base=this.dataset.base!;
+  function render(){
+   const r=profiles[role.value],all=plan(r),todo=all.filter(m=>(checked.get(m.id)||0)<m.level);
+   const effort=todo.reduce((sum,m)=>sum+Math.ceil(m.hours*([0,.35,1,1.7][m.level]||1)),0);
+   q('hours-value').textContent=hours.value+' h';
+   const summary=q('summary');summary.replaceChildren(make('p','YOUR PERSONAL ROADMAP','kicker'),make('h3',r.name),make('p',todo.length+' study modules · '+(all.length-todo.length)+' review items · roughly '+Math.ceil(effort/Number(hours.value))+' weeks at '+hours.value+' h/week'));
+   if(r.cloud!=='none')summary.append(make('p','Cloud context: '+cloud.value,'help'));
+   const path=q('path');path.replaceChildren();const ol=make('ol',undefined,'steps');
+   for(const m of all){const known=(checked.get(m.id)||0)>=m.level;const li=make('li',undefined,known?'step reviewed':'step');const header=make('div',undefined,'step-header');header.append(make('strong',m.title),make('span','L'+m.level+' · '+depths[m.level],'depth'));li.append(header);
+    if(m.requires.length)li.append(make('p','Builds on: '+m.requires.map(([id])=>modules[String(id)].title).join(', '),'help'));
+    if(m.id==='cloud'||m.id==='deploy'||m.id==='ai-host')li.append(make('p','Study context: '+cloud.value,'help'));
+    if(known)li.append(make('p','Already known — review only','help'));
+    if(m.course){const a=make('a','Course outline ↗') as HTMLAnchorElement;a.href=base+'courses/'+m.course+'/';li.append(a,make('span',' · Module planned','help'))}else li.append(make('p','Curriculum gap — lesson not yet published','gap'));
+    ol.append(li)}
+   path.append(ol);const cap=q('capstone');cap.replaceChildren(make('h4','Suggested career project'),make('p',r.capstone));
+  }
+  role.addEventListener('change',()=>{controls();render()});electives.addEventListener('change',()=>{controls();render()});cloud.addEventListener('change',render);hours.addEventListener('input',render);form.addEventListener('submit',e=>{e.preventDefault();render();q('summary').scrollIntoView({block:'nearest',behavior:'auto'})});controls();render();
+ }
+}
+if(!customElements.get('academy-roadmap'))customElements.define('academy-roadmap',AcademyRoadmap);
+</script>
+<style>
+academy-roadmap{display:block;scroll-margin-top:1rem}.planner{border:1px solid var(--sl-color-gray-5,#64748b);border-radius:1rem;padding:clamp(1rem,3vw,2rem);margin:0 auto 3rem;max-width:1160px}.intro h2{font-size:clamp(1.5rem,3vw,2.2rem);margin:.4rem 0}.kicker{font-size:.72rem;letter-spacing:.1em;font-weight:700;color:var(--sl-color-accent,#60a5fa)}.workspace{display:grid;grid-template-columns:minmax(0, .8fr) minmax(0,1.2fr);gap:1.5rem;margin-top:1.5rem}.controls,.result{min-width:0;border:1px solid var(--sl-color-gray-5,#64748b);border-radius:.8rem;padding:1.2rem;background:var(--sl-color-bg-nav,#162033)}.controls>label{display:block;font-weight:600;margin:1rem 0 .5rem}.controls>label:first-child{margin-top:0}select{width:100%;font:inherit;color:inherit;background:var(--sl-color-bg,#101827);border:1px solid var(--sl-color-gray-5,#64748b);border-radius:.5rem;padding:.7rem}button{font:inherit;cursor:pointer;background:#1d4ed8;color:white;border:0;border-radius:.5rem;padding:.85rem 1rem;width:100%;margin-top:1rem}.time{display:flex;gap:1rem;align-items:center}.time input{min-width:0;flex:1}.time output{white-space:nowrap}.controls details{margin-top:1.2rem}.controls summary{cursor:pointer;font-weight:600}.help,.notice{font-size:.8rem;line-height:1.5;opacity:.85}.known-skill{display:flex;align-items:flex-start;gap:.5rem;font-size:.8rem;padding:.4rem 0}.known-skill input{flex:none}.result h3{font-size:1.4rem;margin:.4rem 0}.steps{list-style:none;padding:0 0 0 .8rem;border-left:2px solid var(--sl-color-accent,#60a5fa)}.step{position:relative;margin:0 0 .75rem;padding:.7rem;border:1px solid var(--sl-color-gray-5,#64748b);border-radius:.5rem;background:var(--sl-color-bg,#101827)}.step:before{content:'';position:absolute;left:-1.14rem;top:1rem;width:.5rem;height:.5rem;border-radius:50%;background:var(--sl-color-accent,#60a5fa)}.step-header{display:flex;gap:.4rem;flex-wrap:wrap;align-items:baseline;justify-content:space-between}.step p{margin:.4rem 0}.step a{font-size:.8rem;text-decoration:underline;color:var(--sl-color-accent,#60a5fa)}.depth{font-size:.72rem;white-space:nowrap;opacity:.85}.reviewed{opacity:.75}.gap{font-size:.8rem;font-weight:600}.notice{margin:1rem 0 0}.result{overflow-wrap:anywhere}@media(max-width:760px){.workspace{grid-template-columns:1fr}}
+</style>
