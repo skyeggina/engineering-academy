@@ -2,15 +2,17 @@
 
 > **Topic 2:** Follow the startup handoff from firmware to running services, and use evidence to locate the stage where a boot failed.
 
-[Topic index](../../README.md) · [Previous: Linux architecture](01-linux-architecture.md) · [Hands-on boot inspection lab](labs/linux-boot-lifecycle-multipass.md)
+[Foundations course](../../courses/01-foundations/README.md) · [Previous: Linux architecture](01-linux-architecture.md) · [Hands-on boot inspection lab](labs/linux-boot-lifecycle-multipass.md)
 
 ## Illustrated Cheat Sheet
 
-![Illustrated Linux boot lifecycle showing firmware, bootloader, kernel, initramfs, main root filesystem, systemd and services, with observations from the Ubuntu lab](../assets/images/linux-boot-lifecycle.png)
+![Firmware and images, kernel startup parameters, root mount and runtime health evidence.](diagrams/boot-revision.svg)
 
-[Open the full-size illustration](../assets/images/linux-boot-lifecycle.png)
+[Open full-size SVG](diagrams/boot-revision.svg) · [Editable Draw.io source](diagrams/boot-revision.drawio)
 
-The illustration shows a common conceptual Ubuntu path. Exact loaders and image packaging vary. Its read-only/read-write panel compares mount states: the transition to read-write can occur during systemd startup, not necessarily before systemd begins running.
+[Original detailed illustration (PNG)](../assets/images/linux-boot-lifecycle.png)
+
+The illustration shows a common conceptual Ubuntu path. Exact loaders and image packaging vary. The read-only/read-write examples below compare mount states: the transition to read-write can occur during systemd startup, not necessarily before systemd begins running.
 
 ## Learning Outcomes
 
@@ -25,16 +27,9 @@ The illustration shows a common conceptual Ubuntu path. Exact loaders and image 
 
 **Find a boot source -> load Linux -> reach the main root -> start services.**
 
-```mermaid
-flowchart TD
-    Power["Power-on: physical server or VM"] --> Firmware["Firmware: initialize platform and select boot entry"]
-    Firmware --> Loader["Bootloader: load kernel and initial filesystem image"]
-    Loader --> Kernel["Kernel: initialize core functions"]
-    Kernel --> Early["Initramfs: early userspace prepares the main root"]
-    Early --> Root["Switch to the installed root filesystem"]
-    Root --> Manager["Main system manager: systemd on this Ubuntu VM"]
-    Manager --> Services["Mounts, networking, SSH, applications"]
-```
+![Power on, firmware, bootloader, kernel, initramfs, installed root, systemd and services.](diagrams/boot-handoff.svg)
+
+[Open full-size SVG](diagrams/boot-handoff.svg) · [Editable Draw.io source](diagrams/boot-handoff.drawio)
 
 This is a learning model, not a universal requirement for a separate executable at every stage. Some systems use direct EFI loading or unified images. Early userspace may itself use systemd or other initialization tools. Service startup also has dependencies and parallel work rather than a single serial list.
 
@@ -229,7 +224,7 @@ For reproduction steps and recorded results, use the [boot inspection lab](labs/
 
 **Firmware finds. Loader loads. Kernel initializes. Initramfs prepares root. systemd manages services.**
 
-Next learning topic: server network interfaces, followed by IP addressing.
+Next planned topic: server network interfaces and IP addressing. Until the module is available, revisit [datacenter networking](../foundations/data-center-hardware-and-networking.md#4-connecting-racks).
 
 ## References
 

@@ -1,6 +1,6 @@
 # Lab: Inspect the Linux Boot Lifecycle with Multipass
 
-[Back to boot lifecycle notes](../02-linux-boot-lifecycle.md) · [Topic index](../../../README.md)
+[Back to boot lifecycle notes](../02-linux-boot-lifecycle.md) · [Foundations course](../../../courses/01-foundations/README.md)
 
 **Time:** Approximately 10-15 minutes.
 
@@ -9,6 +9,10 @@
 **Safety:** All inspection commands below are read-only. The completed exercise did not require a reboot, package changes, bootloader edits, filesystem changes, or service restarts.
 
 **Evidence:** The observation summary records terminal output supplied by the learner from the existing Ubuntu Multipass VM. This publication does not claim that a fresh boot was performed or that every boot stage was independently traced.
+
+## Prerequisites and cost
+
+Use an existing isolated Ubuntu Multipass VM. See [macOS setup](../../../getting-started/macos/README.md) and [Linux setup](../../../getting-started/linux/README.md). No paid cloud resources are needed. Recorded observations are from the original learner environment; this review does not rerun the lab.
 
 ## 1. Enter the VM
 
@@ -160,3 +164,10 @@ The command-inspection portion was completed by the learner. Use these explanati
 - [ ] Explain the limits of timing and failed-unit output.
 
 **Recall:** Find a boot source -> load Linux -> reach root -> start services.
+
+
+## Cleanup and continue
+
+Run `exit` to return to the host if still in the guest. No configuration changes need to be reverted. Keep the VM if you will reuse it; stopping or deleting it is not part of this read-only exercise.
+
+[Review lesson](../02-linux-boot-lifecycle.md) · [Continue learning](../../foundations/data-center-hardware-and-networking.md#4-connecting-racks)

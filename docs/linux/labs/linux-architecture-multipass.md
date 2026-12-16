@@ -1,12 +1,16 @@
 # Lab: Inspect Linux Architecture with Multipass
 
-[Back to Linux architecture](../01-linux-architecture.md) · [Topic index](../../../README.md)
+[Back to Linux architecture](../01-linux-architecture.md) · [Foundations course](../../../courses/01-foundations/README.md)
 
 **Time:** Approximately 10-15 minutes.
 
 **Goal:** Identify the distribution, kernel, shell, service manager, virtual hardware, and NIC driver in an Ubuntu VM.
 
 **Scope:** Read-only observation. No packages are installed, services stopped, network settings changed, or files edited.
+
+## Prerequisites and cost
+
+Use an existing isolated Ubuntu Multipass VM. See [macOS setup](../../../getting-started/macos/README.md) and [Linux setup](../../../getting-started/linux/README.md). No paid cloud resources are needed. Recorded observations are from the original learner environment; this review does not rerun the lab.
 
 ## 1. Enter the Correct Environment
 
@@ -171,3 +175,10 @@ No configuration changes were made by the exercise. Validation confirms that the
 - [ ] Explain why a stopped service does not establish a stopped kernel.
 
 **Recall:** Shell interprets. Programs request. Kernel manages. Drivers connect devices. Hardware does the work.
+
+
+## Cleanup and continue
+
+Run `exit` to return to the host if still in the guest. No configuration changes need to be reverted. Keep the VM if you will reuse it; stopping or deleting it is not part of this read-only exercise.
+
+[Review lesson](../01-linux-architecture.md) · [Continue learning](../02-linux-boot-lifecycle.md)

@@ -2,13 +2,15 @@
 
 > **Topic 1:** Understand who does what inside a Linux server, then identify those components in an Ubuntu VM.
 
-[Topic index](../../README.md) · [Hands-on Multipass lab](labs/linux-architecture-multipass.md)
+[Foundations course](../../courses/01-foundations/README.md) · [Previous: Datacenter hardware](../foundations/data-center-hardware-and-networking.md) · [Hands-on Multipass lab](labs/linux-architecture-multipass.md)
 
 ## Illustrated Cheat Sheet
 
-![Hand-drawn Linux architecture cheat sheet showing programs, kernel, hardware, terminal and shell, system calls, drivers, systemd, and a Multipass VM](../assets/images/linux-architecture.png)
+![Userspace, kernel, hardware and guest VM distinctions.](diagrams/architecture-revision.svg)
 
-[Open the full-size illustration](../assets/images/linux-architecture.png)
+[Open full-size SVG](diagrams/architecture-revision.svg) · [Editable Draw.io source](diagrams/architecture-revision.drawio)
+
+[Original detailed illustration (PNG)](../assets/images/linux-architecture.png)
 
 The drawings describe component responsibilities, not the chronological boot sequence. Commands and diagrams below are the editable reference.
 
@@ -26,16 +28,9 @@ After studying this topic, you should be able to:
 
 **Programs request resources. The kernel manages resources. Hardware performs the work.**
 
-```mermaid
-flowchart TD
-    Programs["Programs: Bash, commands, services, databases"]
-    Kernel["Linux kernel: CPU time, memory, files, networking, devices"]
-    Hardware["Hardware: CPU, RAM, disks, network interfaces"]
-    Programs -->|"Requests through system calls"| Kernel
-    Kernel -->|"Results"| Programs
-    Kernel -->|"Resource control"| Hardware
-    Hardware -->|"Data and device events"| Kernel
-```
+![Programs request kernel operations via system calls and receive results. Kernel controls hardware and receives data and events.](diagrams/linux-layers.svg)
+
+[Open full-size SVG](diagrams/linux-layers.svg) · [Editable Draw.io source](diagrams/linux-layers.drawio)
 
 Imagine a shared workshop: hardware is the equipment, programs are workers, and the kernel coordinates access to shared resources. This analogy explains responsibilities; the kernel is itself software, not a person or a separate physical chip.
 
@@ -84,14 +79,9 @@ Run inside Ubuntu:
 cat /etc/os-release
 ```
 
-```mermaid
-flowchart TD
-    User["You type: cat /etc/os-release"] --> Shell["Bash resolves the command and launches cat"]
-    Shell --> Program["cat requests file access and data"]
-    Program --> Kernel["Kernel checks access and obtains the data"]
-    Kernel -->|"Returns data"| Output["cat writes the contents to its output"]
-    Output --> Terminal["Text appears in the terminal session"]
-```
+![A user types the command, Bash launches cat, cat requests data, kernel checks and obtains it, cat writes output and the terminal displays it.](diagrams/file-read-command.svg)
+
+[Open full-size SVG](diagrams/file-read-command.svg) · [Editable Draw.io source](diagrams/file-read-command.drawio)
 
 1. Bash interprets the command and starts the external `cat` program.
 2. The program requests file operations through system calls, often via library functions.
@@ -113,13 +103,9 @@ Programs also perform ordinary computation in userspace. Not every program instr
 
 A driver knows how to interact with a particular device or device family. Many device drivers run inside the Linux kernel; some device support can involve userspace components.
 
-```mermaid
-flowchart TD
-    App["Application wants to send data"] --> Network["Kernel networking functions"]
-    Network --> Driver["NIC driver: device-specific interaction"]
-    Driver --> NIC["Network interface hardware"]
-    NIC --> Link["Network link"]
-```
+![An application sends data through kernel networking, the NIC driver, network interface and link.](diagrams/nic-transmit.svg)
+
+[Open full-size SVG](diagrams/nic-transmit.svg) · [Editable Draw.io source](diagrams/nic-transmit.drawio)
 
 This is a simplified transmit path. It does not imply all networking always reaches a physical cable: loopback and virtual networking also exist.
 
@@ -204,7 +190,7 @@ For the step-by-step exercise and interpretation, use the [Multipass lab](labs/l
 
 **Shell interprets. Programs request. Kernel manages. Drivers connect devices. Hardware does the work.**
 
-Next learning topic: the server boot lifecycle, from firmware initialization through kernel startup and userspace services.
+Next: [Linux boot lifecycle](02-linux-boot-lifecycle.md), from firmware initialization through kernel startup and userspace services.
 
 ## References
 
