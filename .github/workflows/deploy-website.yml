@@ -58,9 +58,35 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: website/dist
+  python-validation:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Discover Python projects
+        id: projects
+        shell: bash
+        run: |
+          if git ls-files -- 'pyproject.toml' ':(glob)**/pyproject.toml' | grep -q .; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No tracked Python project manifests; uv project checks are not applicable yet."
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Set up uv
+        if: steps.projects.outputs.present == 'true'
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: false
+      - name: Validate locked Python projects
+        if: steps.projects.outputs.present == 'true'
+        run: python3 .github/scripts/check-python-projects.py
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: build
+    needs: [build, python-validation]
     runs-on: ubuntu-latest
     permissions:
       pages: write
