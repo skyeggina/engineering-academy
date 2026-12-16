@@ -10,6 +10,6 @@ export default defineConfig({
     social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/skyeggina/engineering-academy' }],
     sidebar,
     customCss: ['./src/styles/academy.css'],
-    components: { ThemeSelect: './src/components/ThemeSelect.astro', ThemeProvider: './src/components/ThemeProvider.astro', Footer: './src/components/Footer.astro' }
+    components: { Search: './src/components/Search.astro', ThemeSelect: './src/components/ThemeSelect.astro', ThemeProvider: './src/components/ThemeProvider.astro', Footer: './src/components/Footer.astro' }
   })]
 });

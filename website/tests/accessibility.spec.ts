@@ -9,3 +9,14 @@ for (const [route, name] of [['./', 'homepage'], ['./ui-demo/', 'UI demo'], ['./
     expect(result.violations, JSON.stringify(result.violations.map(v => ({ id: v.id, impact: v.impact, nodes: v.nodes.map(n => n.target) })), null, 2)).toEqual([]);
   });
 }
+
+test('desktop search has a matching accessible name and opens', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('./courses/01-foundations/');
+  const button = page.getByRole('button', { name: /^Search/ });
+  await expect(button).toBeEnabled();
+  await button.click();
+  await expect(page.locator('site-search dialog')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('site-search dialog')).not.toBeVisible();
+});
