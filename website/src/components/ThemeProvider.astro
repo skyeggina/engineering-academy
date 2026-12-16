@@ -1,12 +1,10 @@
 <script is:inline>
-(function(){
- const apply=()=>{
- let choice='grey';try{choice=localStorage.getItem('academy-theme')||'grey'}catch{}
- const dark=choice==='dark'||(choice==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);
- document.documentElement.dataset.theme=dark?'dark':'light';
- document.documentElement.dataset.academyTheme=choice;
- };
- apply();matchMedia('(prefers-color-scheme: dark)').addEventListener('change',apply);
- document.addEventListener('astro:page-load',apply);
+(function () {
+  const apply = () => {
+    document.documentElement.dataset.theme = 'dark';
+    document.documentElement.dataset.academyTheme = 'dark';
+  };
+  apply();
+  document.addEventListener('astro:page-load', apply);
 })();
 </script>

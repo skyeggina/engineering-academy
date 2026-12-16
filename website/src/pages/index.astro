@@ -2,19 +2,125 @@
 import courses from '../generated/courses.json';
 import '../styles/academy.css';
 import ThemeProvider from '../components/ThemeProvider.astro';
-import ThemeSelect from '../components/ThemeSelect.astro';
 import RoadmapPlanner from '../components/RoadmapPlanner.astro';
 import LearningRoadmap from '../components/LearningRoadmap.astro';
 const base=import.meta.env.BASE_URL.replace(/\/$/,'')+'/';
+const groups=[
+ {title:'Core engineering', description:'Start with the skills every engineer needs.', ids:[1,2,3,4]},
+ {title:'Cloud & delivery', description:'Build, provision and ship reliable systems.', ids:[5,6,7,8,9,10,11]},
+ {title:'Reliability & security', description:'Operate services with confidence.', ids:[12,13,14]},
+ {title:'Data, AI & architecture', description:'Design intelligent and scalable systems.', ids:[15,16,17,18,19,20]},
+];
+const byId=(id:number)=>courses.find(c=>c.slug.startsWith('courses/'+String(id).padStart(2,'0')+'-'));
+const published=[
+ {title:'Datacenter hardware & networking', href:'docs/foundations/data-center-hardware-and-networking/', description:'Racks, physical servers and leaf–spine fabrics'},
+ {title:'Linux architecture', href:'docs/linux/01-linux-architecture/', description:'Userspace, kernel, drivers and hands-on inspection'},
+ {title:'Linux boot lifecycle', href:'docs/linux/02-linux-boot-lifecycle/', description:'Firmware, initramfs, systemd and troubleshooting'},
+];
 ---
-<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Engineering Academy</title><link rel="icon" type="image/svg+xml" href={base+'favicon.svg'}/><ThemeProvider/></head>
-<body><header><a class="brand" href={base}>⌘ Engineering Academy</a><nav><a href={base+'courses/'}>Courses</a><a href={base+'projects/'}>Projects</a><a href={base+'system-design/'}>Architecture</a><a href="https://github.com/skyeggina/engineering-academy">GitHub</a></nav><ThemeSelect/></header>
-<main><section class="hero"><p class="eyebrow">OPEN-SOURCE ENGINEERING EDUCATION</p><h1>One Foundation.<br/><span>Multiple Destinations.</span></h1><p>Choose your career destination. Learn the skills you need, at the right depth — without studying everything.</p><div class="actions"><a class="primary" href="#planner">Build my roadmap →</a><a href="#courses">Browse courses</a></div><div class="stats"><div><strong>{courses.length}</strong><small>Learning paths</small></div><div><strong>{courses.length}</strong><small>Planned projects</small></div><div><strong>Free</strong><small>Open learning</small></div></div></section>
+<!doctype html>
+<html lang="en" data-theme="dark" data-academy-theme="dark">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="color-scheme" content="dark"/><title>Engineering Academy</title><link rel="icon" type="image/svg+xml" href={base+'favicon.svg'}/><ThemeProvider/></head>
+<body class="academy-home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="nav-inner">
+<a class="brand" href={base}><span class="brand-mark" aria-hidden="true">&lt;/&gt;</span><span>Engineering Academy</span></a>
+<nav aria-label="Main navigation"><a href="#courses">Courses</a><a href="#planner">Roadmaps</a><a href={base+'projects/'}>Projects</a><a href={base+'system-design/'}>Architecture</a></nav>
+<a class="repo-link" href="https://github.com/skyeggina/engineering-academy"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.28-5.12-1.25-5.12-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.09 1.15a10.8 10.8 0 0 1 5.62 0c2.14-1.45 3.08-1.15 3.08-1.15.62 1.55.24 2.7.12 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.28-5.13 5.56.4.35.76 1.03.76 2.08v3.1c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"/></svg>GitHub <span aria-hidden="true">↗</span></a>
+</div></header>
+<main id="main">
+<section class="hero" aria-labelledby="hero-title">
+<div class="hero-copy">
+<p class="eyebrow"><span class="signal" aria-hidden="true"></span> OPEN SOURCE · ENGINEER YOUR FUTURE</p>
+<h1 id="hero-title">One Foundation.<br/> <span>Multiple Destinations.</span></h1>
+<p class="hero-intro">A practical learning platform for cloud, DevOps, software, reliability, data and AI engineers. Build the right skills, understand real systems, and put your knowledge into practice.</p>
+<div class="actions"><a class="primary" href="#planner">Build my roadmap <span aria-hidden="true">→</span></a><a class="secondary" href="#courses">Explore courses <span aria-hidden="true">↗</span></a></div>
+<div class="stats"><div><strong>{courses.length}</strong><small>Course outlines</small></div><div><strong>{published.length}</strong><small>Technical lessons</small></div><div><strong>Open</strong><small>Source & learning</small></div></div>
+</div>
+<div class="hero-visual" aria-label="Suggested learning destinations from a shared engineering foundation">
+<div class="visual-top"><span>ENGINEERING / PATHWAYS</span><span class="visual-tag">01 — 04</span></div>
+<div class="network">
+<svg class="wires" viewBox="0 0 520 360" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="trace" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#3fb950"/><stop offset="1" stop-color="#7ee787" stop-opacity=".5"/></linearGradient></defs><g fill="none" stroke="#355841" stroke-width="2"><path d="M260 82V115H136V164M260 115H384V164M260 115V235H136V274M260 235H384V274"/></g><g fill="none" stroke="url(#trace)" stroke-width="2.5" stroke-dasharray="8 24" class="trace"><path d="M260 82V115H136V164M260 115H384V164M260 115V235H136V274M260 235H384V274"/></g><circle cx="260" cy="115" r="5" fill="#7ee787"/><circle cx="260" cy="235" r="4" fill="#7ee787"/></svg>
+<div class="node origin"><small>START HERE</small><strong>Engineering foundations</strong><span>Linux · Networking · Code</span></div>
+<div class="node destination d1"><small>01 / BUILD</small><strong>Cloud & DevOps</strong><span>Infrastructure · Delivery</span></div>
+<div class="node destination d2"><small>02 / OPERATE</small><strong>SRE & Security</strong><span>Reliability · Trust</span></div>
+<div class="node destination d3"><small>03 / DEVELOP</small><strong>Software & Data</strong><span>APIs · Pipelines</span></div>
+<div class="node destination d4"><small>04 / INTELLIGENCE</small><strong>AI & Agents</strong><span>LLMs · RAG · MCP</span></div>
+</div>
+<div class="visual-bottom"><span>SHARED CORE</span><span>ROLE-BASED LEARNING →</span></div>
+</div>
+</section>
+<section class="available" aria-labelledby="available-title"><div class="section-head"><div><p class="eyebrow">START LEARNING TODAY</p><h2 id="available-title">Published lessons</h2></div><a href={base+'getting-started/'}>Environment setup →</a></div><div class="available-grid">{published.map((item,i)=><a class="lesson" href={base+item.href}><span class="lesson-no">{String(i+1).padStart(2,'0')}</span><div><strong>{item.title}</strong><p>{item.description}</p></div><span class="arrow" aria-hidden="true">↗</span></a>)}</div></section>
+<section id="courses" aria-labelledby="course-catalog"><div class="section-head"><div><p class="eyebrow">THE CURRICULUM</p><h2 id="course-catalog">Explore learning paths</h2><p class="section-copy">Twenty course outlines. Follow one path, or combine modules to match your goals. Lessons and projects are being developed.</p></div><a href="#planner">Find my path →</a></div>
+{groups.map((group)=><section class="course-group"><div class="group-head"><h3>{group.title}</h3><p>{group.description}</p></div><div class="cards">{group.ids.map(id=>{const c=byId(id);if(!c)throw new Error('Missing course '+id);return <a class="tile" href={base+c.slug+'/'}><div class="tile-top"><span class="number">{String(id).padStart(2,'0')}</span><span class="status">Outline</span></div><h4>{c.title}</h4><span class="tile-meta">Modules · Labs · Project</span><b>Explore course <span aria-hidden="true">→</span></b></a>})}</div></section>)}
+</section>
 <RoadmapPlanner/>
 <details class="overview"><summary>Explore the overall academy map</summary><LearningRoadmap/></details>
-<section id="courses"><h2 id="course-catalog">Explore learning paths</h2><p>Course outlines are published as the academy grows.</p><div class="cards">{courses.map((c,i)=><a class="tile" href={base+c.slug+'/'}><span class="number">{String(i+1).padStart(2,'0')}</span><h3>{c.title}</h3><span>Modules · Labs · Project</span><b>Explore course →</b></a>)}</div></section></main>
-<footer>Engineering Academy · Sashi Yeggina · <a href="https://github.com/skyeggina/engineering-academy">Open source on GitHub</a></footer>
+</main>
+<footer class="site-footer"><span>Engineering Academy · Sashi Yeggina</span><a href="https://github.com/skyeggina/engineering-academy">Open source on GitHub ↗</a></footer>
 <style>
-*{box-sizing:border-box}body{margin:0;background:var(--sl-color-bg,#101827);color:var(--sl-color-text,#e2e8f0);font-family:Inter,system-ui,sans-serif}header{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1rem clamp(1rem,4vw,4rem);border-bottom:1px solid var(--sl-color-gray-5,#334155);background:var(--sl-color-bg-nav,#162033)}a{color:inherit;text-decoration:none}.brand{font-weight:700}nav{display:flex;gap:1.25rem;flex-wrap:wrap;font-size:.9rem}main{max-width:1440px;margin:auto;padding:0 clamp(1rem,4vw,4rem)}.hero{text-align:center;padding:clamp(3rem,8vw,7rem) 0 3rem}.eyebrow{font-size:.75rem;font-weight:700;letter-spacing:.13em;color:var(--sl-color-accent,#60a5fa)}h1{font-size:clamp(2.5rem,7vw,5rem);line-height:1.05;letter-spacing:-.045em;margin:1rem 0}h1 span{color:var(--sl-color-accent,#60a5fa)}.hero>p:not(.eyebrow){max-width:38rem;margin:1.5rem auto;line-height:1.7}.actions,.stats{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}.actions a{padding:.8rem 1rem;border:1px solid var(--sl-color-gray-5,#64748b);border-radius:.5rem}.actions .primary{background:#1d4ed8;color:white;border-color:#1d4ed8}.stats{margin:2.5rem auto;gap:clamp(1rem,5vw,4rem)}.stats strong,.stats small{display:block}.stats strong{font-size:1.7rem}.overview{margin:2rem 0}.overview summary{cursor:pointer;font-weight:600}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:1rem;padding:1rem 0 4rem}.tile{border:1px solid var(--sl-color-gray-5,#334155);border-radius:.8rem;padding:1.3rem;background:var(--sl-color-bg-nav,#162033)}.tile:hover{border-color:var(--sl-color-accent,#60a5fa)}.tile .number{font:600 .9rem "JetBrains Mono",monospace;color:var(--sl-color-accent,#60a5fa)}.tile h3{margin:.8rem 0}.tile span{font-size:.8rem}.tile b{display:block;margin-top:1rem;font-size:.85rem;color:var(--sl-color-accent,#60a5fa)}footer{padding:2rem;text-align:center;border-top:1px solid var(--sl-color-gray-5,#334155);font-size:.85rem}
-:global(:root[data-theme="light"]){--sl-color-bg:#fff;--sl-color-text:#182335;--sl-color-bg-nav:#f5f7fa;--sl-color-gray-5:#cbd5e1}:global(:root[data-academy-theme="grey"]){--sl-color-bg:#e4e7eb;--sl-color-text:#263244;--sl-color-bg-nav:#d7dce3;--sl-color-gray-5:#bac3cf}
-</style></body></html>
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--academy-bg);color:var(--academy-text)}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--academy-green)}
+.skip{position:absolute;top:0;left:1rem;transform:translateY(-150%);padding:.8rem;background:var(--academy-panel);z-index:20}
+.skip:focus{transform:none}
+.topbar{border-bottom:1px solid var(--academy-border);background:#0d1117}
+.nav-inner{max-width:1440px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;padding:1rem clamp(1rem,4vw,4rem)}
+.brand,.repo-link{display:inline-flex;align-items:center;gap:.6rem;font-weight:700}
+.brand-mark{font:700 .9rem "JetBrains Mono",monospace;background:#163822;border:1px solid #3fb950;color:#a2f5a8;padding:.45rem;border-radius:7px}
+nav{display:flex;flex-wrap:wrap;gap:.35rem 1.25rem;font-size:.9rem;font-weight:600}
+nav a{padding:.55rem 0;color:#d0d7de}
+.repo-link{font-size:.85rem;border:1px solid var(--academy-control-border);border-radius:6px;padding:.55rem .75rem}
+main{max-width:1440px;margin:auto;padding:0 clamp(1rem,4vw,4rem)}
+.hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);align-items:center;gap:clamp(1.5rem,4vw,4rem);padding:clamp(2.5rem,6vw,5.5rem) 0 3rem}
+.hero::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 80% 30%,#17391e75,transparent 65%);pointer-events:none}
+.eyebrow{font:600 .72rem "JetBrains Mono",monospace;letter-spacing:.08em;color:var(--academy-green);margin:0 0 .8rem;line-height:1.6}
+.signal{display:inline-block;width:8px;height:8px;background:var(--academy-green);border-radius:50%;margin-right:.45rem;box-shadow:0 0 14px #3fb95090}
+h1{font-size:clamp(2.5rem,4.5vw,4.9rem);line-height:1.06;letter-spacing:-.055em;margin:.8rem 0 1.2rem;color:#f0f6fc;overflow-wrap:normal}
+h1 span{color:var(--academy-green)}
+.hero-intro{max-width:38rem;color:var(--academy-muted);line-height:1.75;font-size:clamp(1rem,1.3vw,1.15rem)}
+.actions{display:flex;gap:.75rem;flex-wrap:wrap;margin:1.8rem 0}
+.actions a{display:inline-flex;align-items:center;justify-content:center;gap:.8rem;min-height:48px;padding:.8rem 1.1rem;border-radius:7px;font-weight:700}
+.actions .primary{background:#7ee787;color:#0d2010;border:1px solid #7ee787}
+.actions .primary:hover{background:#a2f5a8;color:#0d2010}
+.actions .secondary{background:#161b22;color:#f0f6fc;border:1px solid var(--academy-control-border)}
+.actions .secondary:hover{border-color:var(--academy-green);color:var(--academy-green)}
+.stats{display:flex;flex-wrap:wrap;gap:1.2rem 2.25rem;padding-top:1.2rem;border-top:1px solid var(--academy-border)}
+.stats strong,.stats small{display:block}.stats strong{font-size:1.6rem;color:#f0f6fc}.stats small{font-size:.78rem;color:var(--academy-muted);margin-top:.3rem}
+.hero-visual{min-width:0;border:1px solid #42644c;border-radius:14px;background:#10171a;overflow:hidden;box-shadow:0 20px 65px #0005}
+.visual-top,.visual-bottom{display:flex;justify-content:space-between;gap:.5rem;padding:.9rem 1rem;font:400 .65rem "JetBrains Mono",monospace;color:#b1bac4;background:#161b22}
+.visual-top{border-bottom:1px solid #414c58}.visual-bottom{border-top:1px solid #414c58}.visual-tag{color:#7ee787}
+.network{height:360px;position:relative;background:linear-gradient(#263d2b35 1px,transparent 1px),linear-gradient(90deg,#263d2b35 1px,transparent 1px);background-size:26px 26px}
+.wires{position:absolute;width:100%;height:100%;inset:0}
+.trace{animation:signal-path 7s linear infinite}
+@keyframes signal-path{to{stroke-dashoffset:-96}}
+.node{position:absolute;display:flex;flex-direction:column;gap:.24rem;min-width:0;padding:.65rem .75rem;border-radius:7px;background:#161b22;border:1px solid #52665a;box-shadow:0 4px 20px #0004}
+.node small{font:400 .6rem "JetBrains Mono",monospace;color:#7ee787}.node strong{font-size:.9rem;line-height:1.2;color:#f0f6fc}.node span{font-size:.68rem;line-height:1.35;color:#b1bac4}
+.origin{left:20%;right:20%;top:12px;min-height:70px;text-align:center;border-color:#7ee787;background:#14281b}
+.destination{width:43%;min-height:70px}
+.d1{left:4.65%;top:164px}.d2{right:4.65%;top:164px}.d3{left:4.65%;top:274px}.d4{right:4.65%;top:274px}
+.available,#courses{scroll-margin-top:1.5rem}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.25rem}
+.section-head h2{font-size:clamp(1.7rem,3vw,2.5rem);letter-spacing:-.035em;margin:.3rem 0}
+.section-head>a{color:var(--academy-green);font-weight:600;font-size:.9rem;text-decoration:underline;text-underline-offset:.25em}
+.section-copy,.group-head p{color:var(--academy-muted);line-height:1.6;margin:.4rem 0}
+.available{padding:1.5rem 0 3rem}
+.available-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.lesson{display:flex;align-items:flex-start;gap:.75rem;padding:1rem;background:var(--academy-panel);border:1px solid var(--academy-border);border-radius:9px}
+.lesson:hover,.tile:hover{border-color:var(--academy-green);background:#1a2521}
+.lesson-no{font:600 .8rem "JetBrains Mono",monospace;color:#7ee787;padding:.35rem;background:#193b25;border-radius:4px}
+.lesson strong{line-height:1.4;color:#f0f6fc}.lesson p{margin:.45rem 0 0;font-size:.83rem;line-height:1.5;color:var(--academy-muted)}.arrow{margin-left:auto;color:var(--academy-green)}
+#courses{border-top:1px solid var(--academy-border);padding:2.5rem 0 3rem}
+.course-group{margin:1.75rem 0}.group-head h3{margin:0;font-size:1.1rem;color:#f0f6fc}.group-head p{font-size:.88rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:.85rem;margin-top:1rem}
+.tile{display:flex;flex-direction:column;min-width:0;border:1px solid var(--academy-border);border-radius:9px;padding:1.15rem;background:var(--academy-panel);transition:border-color .15s,background .15s}
+.tile-top{display:flex;align-items:center;justify-content:space-between;gap:.5rem}.number{font:600 .95rem "JetBrains Mono",monospace;color:var(--academy-green)}
+.status{border:1px solid #6e7681;border-radius:4px;padding:.2rem .4rem;color:#d0d7de;font-size:.68rem;font-weight:600}
+.tile h4{font-size:1.1rem;margin:.85rem 0 .4rem;color:#f0f6fc}.tile-meta{font-size:.78rem;color:var(--academy-muted)}.tile b{display:block;margin-top:auto;padding-top:1rem;font-size:.83rem;color:var(--academy-green)}
+.overview{margin:2rem 0 3rem;border:1px solid var(--academy-border);border-radius:9px;padding:1.1rem;background:var(--academy-panel)}.overview summary{cursor:pointer;font-weight:600;color:#e6edf3}
+.site-footer{border-top:1px solid var(--academy-border);padding:1.5rem clamp(1rem,4vw,4rem);display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;font-size:.85rem;color:var(--academy-muted)}.site-footer a{color:var(--academy-green);text-decoration:underline}
+@media(max-width:1000px){.hero{grid-template-columns:1fr}.hero-visual{max-width:650px;width:100%}.available-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}}
+@media(max-width:600px){.nav-inner{gap:.5rem .9rem}.nav-inner nav{order:3;width:100%;gap:.3rem 1rem}.brand{font-size:.9rem}.repo-link{font-size:.75rem}.hero{padding-top:2rem}.actions a{flex:1 1 100%}.network{height:360px}.node{padding:.5rem .45rem}.node strong{font-size:.8rem}.node span{font-size:.65rem}.node small{font-size:.55rem}.visual-top,.visual-bottom{font-size:.55rem;padding:.8rem .65rem}.origin{left:12%;right:12%}}
+</style>
+</body></html>
