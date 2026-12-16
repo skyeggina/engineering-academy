@@ -3,6 +3,7 @@ import starlight from '@astrojs/starlight';
 import { readFileSync } from 'node:fs';
 const sidebar = JSON.parse(readFileSync(new URL('./src/generated/sidebar.json', import.meta.url), 'utf8'));
 export default defineConfig({
+  scopedStyleStrategy: 'where',
   site: 'https://skyeggina.github.io',
   base: '/engineering-academy/',
   integrations: [starlight({

@@ -2,7 +2,7 @@
 Astro + Starlight static site. Source Markdown remains in the repository's course and documentation directories. The build synchronizes content, links, diagrams and navigation into generated files (not committed).
 
 ## Local development
-Use Node.js 22 and npm.
+Use Node.js 22.23.4 or newer compatible Node.js 22 and npm. Astro 7 and Starlight 0.43 are the migration targets; verify all build and browser gates before merging.
 ```bash
 cd website
 npm ci # when package-lock.json is committed; otherwise npm install
