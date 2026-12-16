@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 const lessons = [
-  ['./docs/foundations/data-center-hardware-and-networking/', 4],
+  ['./docs/foundations/data-center-hardware-and-networking/', 5],
   ['./docs/linux/01-linux-architecture/', 4],
   ['./docs/linux/02-linux-boot-lifecycle/', 2],
   ['./docs/ai-engineering/', 1],

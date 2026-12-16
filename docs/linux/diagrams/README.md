@@ -8,3 +8,5 @@ Read ancestor READMEs and root AGENTS.md. These are original Academy diagrams ba
 - [Linux boot lifecycle · follow the handoff](boot-handoff.svg) · [Editable source](boot-handoff.drawio)
 - [Linux architecture · revision map](architecture-revision.svg) · [Editable source](architecture-revision.drawio)
 - [Linux boot · evidence and revision map](boot-revision.svg) · [Editable source](boot-revision.drawio)
+
+Original vendor-neutral symbols identify terminal, kernel, hardware, NIC and boot resources. They do not imply that software components are separate physical devices.
