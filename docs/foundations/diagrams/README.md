@@ -6,3 +6,7 @@ Read ancestor READMEs and root AGENTS.md. These are original Academy diagrams ba
 - [Two-tier leaf–spine network](leaf-spine-fabric.svg) · [Editable source](leaf-spine-fabric.drawio)
 - [Approved remote access paths](remote-access.svg) · [Editable source](remote-access.drawio)
 - [Datacenter hardware · revision map](hardware-revision.svg) · [Editable source](hardware-revision.drawio)
+
+## Networking symbols
+
+Physical and network equipment uses recognizable pictograms rather than indistinguishable text boxes. The editable sources use built-in diagrams.net Cisco 2019 L3 switch, blade server, laptop and cloud stencils plus the Network 2 rack cabinet where appropriate. Other components use original, vendor-neutral SVG symbols embedded in the editable diagram. Website SVGs use original vector pictograms with the same equipment roles, not redistributed vendor artwork or exact native stencil exports. The border router symbol represents border connectivity; L3 switch icons are illustrative, not a device-model or protocol requirement. No remote image dependencies. Vendor stencil names and artwork remain subject to their respective terms; see [diagrams.net shapes](https://www.drawio.com/doc/faq/shape-libraries) and [Cisco network topology icons](https://www.cisco.com/c/en/us/about/brand-center/network-topology-icons.html).
