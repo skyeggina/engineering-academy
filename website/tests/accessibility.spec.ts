@@ -13,10 +13,13 @@ for (const [route, name] of [['./', 'homepage'], ['./ui-demo/', 'UI demo'], ['./
 test('desktop search has a matching accessible name and opens', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('./courses/01-foundations/');
-  const button = page.getByRole('button', { name: /^Search/ });
+  const button = page.getByRole('button', { name: 'Search', exact: true });
   await expect(button).toBeEnabled();
   await button.click();
   await expect(page.locator('site-search dialog')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.locator('site-search dialog')).not.toBeVisible();
+  await page.keyboard.press('Control+k');
+  await expect(page.locator('site-search dialog')).toBeVisible();
+  await page.keyboard.press('Escape');
 });
