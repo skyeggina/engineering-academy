@@ -21,4 +21,4 @@ Repository Settings → Pages → Source: GitHub Actions. Merge the website PR a
 ## Verification
 CI runs the production build, internal route/asset/fragment checks, Chromium UI tests, axe WCAG 2.0/2.1 A/AA checks and an npm high/critical vulnerability gate. Until a reviewed lockfile is committed, CI generates a lockfile artifact and uses npm install; automatic patch merging remains blocked. See [dependency policy](../.github/dependency-policy.md).
 
-Mermaid diagrams use a dedicated dark canvas across reading themes, so diagram colors stay consistent with code blocks. The canonical Markdown fences remain unchanged for GitHub and editing.
+Mermaid diagrams use a dedicated dark canvas across reading themes, so diagram colors stay consistent with code blocks. Authored legacy lessons now link compact paired SVG and editable Draw.io files. Mermaid remains supported for future diagrams; successful rendering collapses the source. Inline diagrams fit both the reading width and a 460px/60vh height budget; expanded viewing is available for detail.

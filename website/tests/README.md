@@ -4,4 +4,4 @@ Read website/README.md and root AGENTS.md. Use Playwright to validate representa
 
 Run `npm run build` before `npm test`; browser tests use the production preview. Include axe accessibility scans; investigate violations rather than disabling checks.
 
-Diagram regression tests cover the existing foundations lesson at four viewport widths, source disclosure and zoom/close/focus behavior. Keep ordinary code visible and never suppress render failures.
+Diagram regression tests cover all four authored theory/roadmap pages at four viewport widths, width and height bounds, SVG loading, editable source links, zoom/close/focus behavior and Mermaid fallback. Keep ordinary code visible and never suppress render failures.

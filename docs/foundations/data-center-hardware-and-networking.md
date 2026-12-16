@@ -4,15 +4,24 @@
 >
 > **Scope:** Foundational SRE and bare-metal infrastructure concepts. All names, addresses, locations, and connections below are fictional examples, not a client's architecture.
 
-[Back to topic index](../../README.md)
+[Foundations course](../../courses/01-foundations/README.md) · [Next: Linux architecture](../linux/01-linux-architecture.md)
 
 ## Illustrated Cheat Sheet
 
-![Illustrated cheat sheet covering datacenter location, rack hardware, host and BMC connections, leaf-spine networking, office access, and inventory](../assets/images/data-center-hardware-and-networking.png)
+![Review location hierarchy, networking and power responsibilities, access and inventory, then investigation.](diagrams/hardware-revision.svg)
 
-[Open the full-size illustration](../assets/images/data-center-hardware-and-networking.png)
+[Open full-size SVG](diagrams/hardware-revision.svg) · [Editable Draw.io source](diagrams/hardware-revision.drawio)
+
+[Original detailed illustration (PNG)](../assets/images/data-center-hardware-and-networking.png)
 
 The illustration is a schematic learning aid. Port placement, equipment appearance, and cable routing are simplified; use the explanations below for the distinctions that matter.
+
+## Learning Outcomes
+
+- Identify the physical location and components of a rack-mounted server.
+- Distinguish host networking, BMC management and power connections.
+- Explain leaf–spine connectivity and authorized remote access.
+- Use inventory and operational evidence to guide troubleshooting.
 
 ## Contents
 
@@ -77,22 +86,9 @@ Facility systems support the rack: electrical distribution, potentially UPS and 
 
 Keep **host networking**, **hardware management**, and **electrical power** separate in your mental model.
 
-```mermaid
-flowchart LR
-    subgraph Server["One physical server"]
-        Host["Host computer: CPU, RAM, disks, OS"]
-        NIC["Host NIC A / NIC B"]
-        BMC["BMC: management controller"]
-        PSU["PSU 1 / PSU 2"]
-        Host --- NIC
-        BMC -. "Manages hardware" .-> Host
-    end
-    NIC --- ToRA["ToR A"]
-    NIC --- ToRB["ToR B"]
-    BMC --- Mgmt["Management switch"]
-    PSU --- PDUA["PDU A"]
-    PSU --- PDUB["PDU B"]
-```
+![Host interfaces connect to two ToR switches; the BMC connects to the management switch and manages the host; dual PSUs connect to separate PDUs.](diagrams/server-connections.svg)
+
+[Open full-size SVG](diagrams/server-connections.svg) · [Editable Draw.io source](diagrams/server-connections.drawio)
 
 This example uses dedicated BMC cabling and dual host connections. Other designs can share physical ports or use different redundancy arrangements.
 
@@ -138,18 +134,9 @@ Two properly designed independent paths can provide redundancy. Two plugs alone 
 
 A common datacenter network uses a two-tier leaf-spine fabric. Leaf switches connect endpoints; spine switches interconnect leaves.
 
-```mermaid
-flowchart BT
-    RackA["Servers in rack A"] --- LeafA["Leaf A"]
-    RackB["Servers in rack B"] --- LeafB["Leaf B"]
-    LeafA --- Spine1["Spine 1"]
-    LeafA --- Spine2["Spine 2"]
-    LeafB --- Spine1
-    LeafB --- Spine2
-    Spine1 --- Border["Border connectivity"]
-    Spine2 --- Border
-    Border --- External["Other networks / datacenters"]
-```
+![Both leaf switches connect to both spine switches. Each rack connects to its leaf; border connectivity links the spines with external networks.](diagrams/leaf-spine-fabric.svg)
+
+[Open full-size SVG](diagrams/leaf-spine-fabric.svg) · [Editable Draw.io source](diagrams/leaf-spine-fabric.drawio)
 
 In this illustrative two-tier topology, each leaf connects to each spine. Actual fabrics can have more tiers, different redundancy, and separate management or storage networks.
 
@@ -165,16 +152,9 @@ Accelerator systems may additionally use specialized interconnects. TPU ICI/OCS 
 
 The engineer reaches protected systems through the organization's approved access architecture. VPNs, bastions, and identity-aware proxies are alternatives or combinations, not a mandatory chain.
 
-```mermaid
-flowchart TD
-    Engineer["Engineer: laptop and terminal / browser"] --> Gateway["Approved gateway and access controls"]
-    Identity["Identity provider / SSO / MFA"] -. "Authenticates" .-> Gateway
-    Gateway --> Host["Host OS: SSH"]
-    Gateway --> Management["BMC: management interface / remote console"]
-    Gateway --> API["Kubernetes API: kubectl"]
-    Gateway --> Tools["Inventory, dashboards, workflow UI"]
-    API --> Resources["Cluster resources"]
-```
+![Engineer reaches an approved gateway authenticated by SSO and MFA. Gateway provides access to host SSH, BMC, Kubernetes API and operational tools; API leads to cluster resources.](diagrams/remote-access.svg)
+
+[Open full-size SVG](diagrams/remote-access.svg) · [Editable Draw.io source](diagrams/remote-access.drawio)
 
 SSO means Single Sign-On. MFA means Multi-Factor Authentication. Authentication establishes identity; authorization determines which resources and actions that identity may access.
 
@@ -293,6 +273,8 @@ Prioritize shared dependencies while testing the hypothesis: rack switching, VLA
 **Host IP does not equal BMC IP. IP assigned does not equal successful boot. Inventory status does not equal live health.**
 
 **Locate -> Access -> Inspect -> Act -> Verify.**
+
+Continue with [Linux architecture](../linux/01-linux-architecture.md) and its read-only lab.
 
 ## References
 

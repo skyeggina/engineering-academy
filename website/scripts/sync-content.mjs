@@ -78,7 +78,7 @@ for(const dir of roots){
     const courses=files.filter(f=>/^courses\/[^/]+\/README\.md$/.test(f)).sort();
     groups.push({label:'Courses',collapsed:false,items:courses.map(f=>({label:titles.get(f),collapsed:true,items:files.filter(x=>x.startsWith(path.posix.dirname(f)+'/')).sort((a,b)=>a===f?-1:b===f?1:a.localeCompare(b)).map(x=>({label:x===f?'Overview':titles.get(x),slug:routes.get(x)}))}))});
   } else {
-    const list=files.filter(f=>f.startsWith(dir+'/')).sort((a,b)=>a.localeCompare(b));
+    const list=files.filter(f=>f.startsWith(dir+'/') && !f.includes('/diagrams/')).sort((a,b)=>a===dir+'/README.md'?-1:b===dir+'/README.md'?1:a.localeCompare(b));
     if(list.length)groups.push({label:({'getting-started':'Getting started',docs:'Existing lessons',projects:'Projects','system-design':'System design','cheat-sheets':'Cheat sheets'})[dir],collapsed:dir!=='getting-started',items:list.map(f=>({label:titles.get(f),slug:routes.get(f)}))});
   }
 }

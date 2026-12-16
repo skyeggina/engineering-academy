@@ -8,4 +8,6 @@ const base=import.meta.env.BASE_URL.replace(/\/$/,'')+'/';
 <img src={base+'content-assets/local-lab.svg'} alt="GitHub source, Docker containers and Kubernetes deployment"/>
 <OsCode macos={'# With Homebrew installed\nbrew install kubectl kind\nkind create cluster --name academy\nkubectl --context kind-academy get nodes'} windows={'# PowerShell: with WinGet and Docker installed\nwinget install Kubernetes.kubectl\nwinget install Kubernetes.kind\nkind create cluster --name academy\nkubectl --context kind-academy get nodes'} linux={'# After installing Docker, kubectl and kind\ndocker version\nkind create cluster --name academy\nkubectl --context kind-academy get nodes'}/>
 <p>Clean up with <code>kind delete cluster --name academy</code>. Commands are illustrative and have not been run in this project.</p>
+<h2>Mermaid fallback demonstration</h2>
+<pre data-language="mermaid"><code class="language-mermaid">{'flowchart TD\nA[Start] --> B[Validate]\nB --> C[Done]'}</code></pre>
 </StarlightPage>

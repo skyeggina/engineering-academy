@@ -23,6 +23,9 @@
 .academy-diagram-inline{overflow:hidden;max-width:100%;min-width:0;border-radius:.5rem;background:#161b22;border:1px solid #30363d;padding:.5rem}
 .academy-diagram-stage{box-sizing:border-box;min-width:0;background:#161b22;color:#e6edf3}
 .academy-diagram-stage > svg{display:block;width:100%;max-width:100%;min-width:0;height:auto;margin:0 auto}
+.academy-diagram-inline .academy-diagram-stage > svg{width:auto;height:auto;max-width:100%;max-height:min(460px,60vh)}
+.sl-markdown-content img[src*="/diagrams/"][src$=".svg"]{display:block;width:auto;height:auto;max-width:100%;max-height:min(460px,60vh);margin-inline:auto}
+.academy-diagram-viewport .academy-diagram-stage > svg{width:100%;max-height:none}
 .academy-image-stage > img{display:block;width:100%;height:auto;max-width:none;margin:0 auto}
 .academy-mermaid-source{max-width:100%;min-width:0;margin-top:.5rem}
 .academy-mermaid-source summary{cursor:pointer;font-size:.85rem;color:var(--sl-color-text)}

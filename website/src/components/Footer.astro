@@ -96,6 +96,9 @@ if (blocks.size) {
       const graphic = stage.querySelector('svg');
       if (!graphic?.getAttribute('viewBox')) continue;
       graphic.style.removeProperty('max-width');
+      const natural = graphic.viewBox.baseVal;
+      graphic.setAttribute('width', String(natural.width));
+      graphic.setAttribute('height', String(natural.height));
       graphic.setAttribute('preserveAspectRatio', 'xMidYMid meet');
       graphic.setAttribute('role', 'img');
       if (!graphic.hasAttribute('aria-labelledby') && !graphic.hasAttribute('aria-label')) {

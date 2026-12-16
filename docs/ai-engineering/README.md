@@ -36,26 +36,15 @@ Total: 720 minutes (12 hours). This is a focused interview preparation target, n
 
 Hypothetical learning architecture, not a claim about any employer's actual systems. Build on synthetic insurance submissions. ADK and LangGraph are alternative orchestration implementations, not mandatory simultaneous dependencies.
 
-```mermaid
-flowchart TD
-  A[Broker or underwriter] --> B[FastAPI]
-  B --> C[Submission processing]
-  C --> D[Extract and validate]
-  D --> E{Complete?}
-  E -->|No| F[Request missing information]
-  F --> D
-  E -->|Yes| G[Retrieve policy guidelines]
-  H[(Vector index)] --> G
-  G --> I[Claims API and risk summary]
-  I --> J[Human review]
-  J --> K[Underwriting support report]
-```
+![Broker or underwriter sends a submission via FastAPI. Processing extracts and validates. Incomplete submissions request missing information and repeat validation. Complete submissions retrieve guidelines from vector index, query claims API and summarize risk, then undergo human review before report.](diagrams/insurance-assistant.svg)
+
+[Open full-size SVG](diagrams/insurance-assistant.svg) · [Editable Draw.io source](diagrams/insurance-assistant.drawio)
 
 Cross-cutting controls: authentication, resource-level authorization, evidence, PII handling, evaluation, tracing, audit and cost budgets.
 
 ## Publication
 
-Keep the notes platform-neutral in Markdown with relative links and Mermaid diagrams. Later publish reviewed lessons on a static website. Keep personal interview experiences separate from public training content.
+Keep notes platform-neutral in Markdown with relative links, editable Draw.io sources and SVG diagrams. The website publishes this roadmap as planned; module lessons are not yet implemented. Keep personal interview experiences separate from public training content.
 
 ## Progress
 

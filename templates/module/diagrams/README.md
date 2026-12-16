@@ -1,3 +1,5 @@
 # Diagram assets
 
 Keep editable `.drawio` source and static `.svg` alongside the lesson. Add a looping `.gif` for moving data-flow dots when useful. Animated SVG is optional for website use. Embed assets with relative Markdown links and descriptive alt text. Use PNG only where needed. Store large MP4 exports in releases or external media storage rather than Git history. Use original illustrations and approved logos; record third-party attribution. Avoid copying social-media infographics.
+
+Prefer a compact landscape canvas (roughly 840 × 300–450 logical units) for architecture and flow diagrams, 14–16 px labels at native size, consistent dark surfaces and contrast, and paired .drawio/.svg with matching labels and connections. Avoid upscaling tall, narrow diagrams to the full reading width. Include descriptive alt text, source links and validate width and height at 375, 768, 1440 and 2560px. Split complex diagrams rather than shrinking labels. Keep original detailed illustrations as supplementary material when useful.
