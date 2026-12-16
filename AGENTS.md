@@ -6,6 +6,10 @@ These instructions apply to the entire repository, including work by human contr
 
 Write short, plain-English PR titles and descriptions. Explain the change, reason, impact/risk, implementation, validation, and rollback. Link the related issue or change record if one exists; never invent one. Use the repository PR template. For low-risk documentation changes, one sentence per section is enough. State actual test results (passed, failed, pending or not applicable), link failed CI runs where relevant, and identify blockers. Do not merge with unresolved failures or bypass required checks. Keep approvals proportional to risk and leave merge authorization to the maintainer. ITIL does not prescribe this exact template; it is our lightweight change enablement convention.
 
+## Rule 002 — Dependency management and upgrade standards
+
+Use weekly Dependabot updates. Group compatible framework packages; patch updates are eligible for automation only when explicitly allowlisted, strictly patch-only, lockfile-backed and all required checks pass. Minor, major, security and non-allowlisted updates require maintainer review; urgent security fixes must not be suppressed. Keep Astro, Starlight, MDX and their peer dependencies compatible. Never use --force, --legacy-peer-deps, disabled checks or broad security exceptions to make a failing upgrade pass. Commit a verified npm lockfile and use npm ci; when bootstrapping a missing lockfile, generate it in CI, review it in a PR and do not auto-merge until it is committed. Run security audit, production build, internal link validation and browser/accessibility checks before merging. Major upgrades need a dedicated migration PR and rollback plan. Only the reviewed, narrowly scoped Dependabot workflow is authorized to merge eligible patches; it must not bypass branch rules. See [.github/dependency-policy.md](.github/dependency-policy.md).
+
 ## Mandatory read-first workflow
 
 1. Identify the repository root and current branch; inspect git status and never overwrite unrelated changes.
